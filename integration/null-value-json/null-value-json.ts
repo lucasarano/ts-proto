@@ -115,7 +115,12 @@ export const NullValueMessage: MessageFns<NullValueMessage> = {
 
             const entry4 = NullValueMessage_MapNullValueEntry.decode(reader, reader.uint32());
             if (entry4.value !== undefined) {
-              message.mapNullValue[entry4.key] = entry4.value;
+              globalThis.Object.defineProperty(message.mapNullValue, entry4.key, {
+                value: entry4.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -220,7 +225,12 @@ export const NullValueMessage: MessageFns<NullValueMessage> = {
       if (entries.length > 0) {
         obj.mapNullValue = {};
         entries.forEach(([k, v]) => {
-          obj.mapNullValue[k] = nullValueToJSON(v);
+          globalThis.Object.defineProperty(obj.mapNullValue, k, {
+            value: nullValueToJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -244,7 +254,12 @@ export const NullValueMessage: MessageFns<NullValueMessage> = {
     message.mapNullValue = (globalThis.Object.entries(object.mapNullValue ?? {}) as [string, NullValue][]).reduce(
       (acc: { [key: string]: NullValue }, [key, value]: [string, NullValue]) => {
         if (value !== undefined) {
-          acc[key] = value as NullValue;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value as NullValue,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

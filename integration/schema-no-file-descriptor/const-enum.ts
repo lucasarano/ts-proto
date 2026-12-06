@@ -106,7 +106,12 @@ export const DividerData: MessageFns<DividerData> = {
 
             const entry2 = DividerData_TypeMapEntry.decode(reader, reader.uint32());
             if (entry2.value !== undefined) {
-              message.typeMap[entry2.key] = entry2.value;
+              globalThis.Object.defineProperty(message.typeMap, entry2.key, {
+                value: entry2.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -152,7 +157,12 @@ export const DividerData: MessageFns<DividerData> = {
       if (entries.length > 0) {
         obj.typeMap = {};
         entries.forEach(([k, v]) => {
-          obj.typeMap[k] = dividerData_DividerTypeToJSON(v);
+          globalThis.Object.defineProperty(obj.typeMap, k, {
+            value: dividerData_DividerTypeToJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -168,7 +178,12 @@ export const DividerData: MessageFns<DividerData> = {
     message.typeMap = (globalThis.Object.entries(object.typeMap ?? {}) as [string, DividerData_DividerType][]).reduce(
       (acc: { [key: string]: DividerData_DividerType }, [key, value]: [string, DividerData_DividerType]) => {
         if (value !== undefined) {
-          acc[key] = value as DividerData_DividerType;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value as DividerData_DividerType,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

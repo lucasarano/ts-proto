@@ -87,7 +87,12 @@ export const Wrappers: MessageFns<Wrappers> = {
 
             const entry3 = Wrappers_Int64MapEntry.decode(reader, reader.uint32());
             if (entry3.value !== undefined) {
-              message.int64Map[entry3.key] = entry3.value;
+              globalThis.Object.defineProperty(message.int64Map, entry3.key, {
+                value: entry3.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -98,7 +103,12 @@ export const Wrappers: MessageFns<Wrappers> = {
 
             const entry4 = Wrappers_Uint64MapEntry.decode(reader, reader.uint32());
             if (entry4.value !== undefined) {
-              message.uint64Map[entry4.key] = entry4.value;
+              globalThis.Object.defineProperty(message.uint64Map, entry4.key, {
+                value: entry4.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -188,7 +198,12 @@ export const Wrappers: MessageFns<Wrappers> = {
       if (entries.length > 0) {
         obj.int64Map = {};
         entries.forEach(([k, v]) => {
-          obj.int64Map[k] = v?.toString();
+          globalThis.Object.defineProperty(obj.int64Map, k, {
+            value: v?.toString(),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -197,7 +212,12 @@ export const Wrappers: MessageFns<Wrappers> = {
       if (entries.length > 0) {
         obj.uint64Map = {};
         entries.forEach(([k, v]) => {
-          obj.uint64Map[k] = v?.toString();
+          globalThis.Object.defineProperty(obj.uint64Map, k, {
+            value: v?.toString(),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -214,7 +234,12 @@ export const Wrappers: MessageFns<Wrappers> = {
     message.int64Map = (globalThis.Object.entries(object.int64Map ?? {}) as [string, bigint | undefined][]).reduce(
       (acc: { [key: string]: bigint | undefined }, [key, value]: [string, bigint | undefined]) => {
         if (value !== undefined) {
-          acc[key] = BigInt(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: BigInt(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -223,7 +248,12 @@ export const Wrappers: MessageFns<Wrappers> = {
     message.uint64Map = (globalThis.Object.entries(object.uint64Map ?? {}) as [string, bigint | undefined][]).reduce(
       (acc: { [key: string]: bigint | undefined }, [key, value]: [string, bigint | undefined]) => {
         if (value !== undefined) {
-          acc[key] = BigInt(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: BigInt(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

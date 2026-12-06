@@ -410,6 +410,21 @@ describe("simple", () => {
     expect(s1.mapOfTimestamps["a"]).toEqual(d1);
   });
 
+  it("keeps __proto__ as a regular map key", () => {
+    const json = JSON.parse(
+      '{"nameLookup":{"__proto__":"a","b":"c"},"mapOfTimestamps":{"__proto__":"2020-01-01T00:00:00.000Z"}}',
+    );
+    const s1 = SimpleWithMap.fromJSON(json);
+    expect(Object.keys(s1.nameLookup)).toEqual(["__proto__", "b"]);
+
+    const s2 = SimpleWithMap.decode(SimpleWithMap.encode(s1).finish());
+    expect(s2).toEqual(s1);
+    expect(Object.getPrototypeOf(s2.mapOfTimestamps)).toBe(Object.prototype);
+
+    expect(SimpleWithMap.fromPartial(s1)).toEqual(s1);
+    expect(SimpleWithMap.toJSON(s1)).toEqual(json);
+  });
+
   it("can fromPartial with oneofs of primitives", () => {
     expect(OneOfMessage.fromPartial({ first: "first" })).toMatchInlineSnapshot(`
       {

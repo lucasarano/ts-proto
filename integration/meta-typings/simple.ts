@@ -881,7 +881,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry1 = SimpleWithMap_EntitiesByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.entitiesById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.entitiesById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -892,7 +897,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry2 = SimpleWithMap_NameLookupEntry.decode(reader, reader.uint32());
             if (entry2.value !== undefined) {
-              message.nameLookup[entry2.key] = entry2.value;
+              globalThis.Object.defineProperty(message.nameLookup, entry2.key, {
+                value: entry2.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -903,7 +913,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry3 = SimpleWithMap_IntLookupEntry.decode(reader, reader.uint32());
             if (entry3.value !== undefined) {
-              message.intLookup[entry3.key] = entry3.value;
+              globalThis.Object.defineProperty(message.intLookup, entry3.key, {
+                value: entry3.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -914,7 +929,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry4 = SimpleWithMap_MapOfTimestampsEntry.decode(reader, reader.uint32());
             if (entry4.value !== undefined) {
-              message.mapOfTimestamps[entry4.key] = entry4.value;
+              globalThis.Object.defineProperty(message.mapOfTimestamps, entry4.key, {
+                value: entry4.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -925,7 +945,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry5 = SimpleWithMap_MapOfBytesEntry.decode(reader, reader.uint32());
             if (entry5.value !== undefined) {
-              message.mapOfBytes[entry5.key] = entry5.value;
+              globalThis.Object.defineProperty(message.mapOfBytes, entry5.key, {
+                value: entry5.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1259,7 +1284,12 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
 
             const entry1 = SimpleWithSnakeCaseMap_EntitiesByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.entitiesById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.entitiesById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1365,7 +1395,12 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
 
             const entry1 = SimpleWithMapOfEnums_EnumsByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.enumsById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.enumsById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }

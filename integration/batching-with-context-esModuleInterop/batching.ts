@@ -286,7 +286,12 @@ export const BatchMapQueryResponse: MessageFns<BatchMapQueryResponse> = {
 
             const entry1 = BatchMapQueryResponse_EntitiesEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.entities[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.entities, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -328,7 +333,12 @@ export const BatchMapQueryResponse: MessageFns<BatchMapQueryResponse> = {
       if (entries.length > 0) {
         obj.entities = {};
         entries.forEach(([k, v]) => {
-          obj.entities[k] = Entity.toJSON(v);
+          globalThis.Object.defineProperty(obj.entities, k, {
+            value: Entity.toJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -343,7 +353,12 @@ export const BatchMapQueryResponse: MessageFns<BatchMapQueryResponse> = {
     message.entities = (globalThis.Object.entries(object.entities ?? {}) as [string, Entity][]).reduce(
       (acc: { [key: string]: Entity }, [key, value]: [string, Entity]) => {
         if (value !== undefined) {
-          acc[key] = Entity.fromPartial(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: Entity.fromPartial(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

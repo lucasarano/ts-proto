@@ -109,7 +109,12 @@ export const MapBigInt: MessageFns<MapBigInt> = {
     if (message.map?.size) {
       obj.map = {};
       message.map.forEach((v, k) => {
-        obj.map[k] = v;
+        globalThis.Object.defineProperty(obj.map, k, {
+          value: v,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     return obj;

@@ -1707,11 +1707,14 @@ function generateDecode(ctx: Context, fullName: string, messageDesc: DescriptorP
         const varName = `entry${field.number}`;
         const generateMapType = shouldGenerateJSMapType(ctx, messageDesc, field);
 
-        let valueSetterSnippet: string;
+        let valueSetterSnippet: Code;
         if (generateMapType) {
-          valueSetterSnippet = `${messageProperty}${maybeNonNullAssertion}.set(${varName}.key, ${varName}.value)`;
+          valueSetterSnippet = code`${messageProperty}${maybeNonNullAssertion}.set(${varName}.key, ${varName}.value)`;
         } else {
-          valueSetterSnippet = `${messageProperty}${maybeNonNullAssertion}[${varName}.key] = ${varName}.value`;
+          valueSetterSnippet = code`${ctx.utils.globalThis}.Object.defineProperty(${messageProperty}${maybeNonNullAssertion}, ${varName}.key, {
+            value: ${varName}.value,
+            enumerable: true, configurable: true, writable: true,
+          })`;
         }
         const initializerSnippet = initializerNecessary
           ? `
@@ -3176,7 +3179,10 @@ function generateToJson(
           if (${messageProperty}?.size) {
             ${setJsonProperty("{}")}
             ${messageProperty}.forEach((v, k) => {
-              ${jsonProperty}[${i}] = ${readSnippet("v")};
+              ${utils.globalThis}.Object.defineProperty(${jsonProperty}, ${i}, {
+                value: ${readSnippet("v")},
+                enumerable: true, configurable: true, writable: true,
+              });
             });
           }
         `);
@@ -3188,7 +3194,10 @@ function generateToJson(
             if (entries.length > 0) {
               ${setJsonProperty("{}")}
               entries.forEach(([k, v]) => {
-                ${jsonProperty}[${i}] = ${readSnippet("v")};
+                ${utils.globalThis}.Object.defineProperty(${jsonProperty}, ${i}, {
+                  value: ${readSnippet("v")},
+                  enumerable: true, configurable: true, writable: true,
+                });
               });
             }
           }
@@ -3397,7 +3406,10 @@ function generateFromPartial(ctx: Context, fullName: string, messageDesc: Descri
             }.Object.entries(${objectProperty} ?? {}) as [string, ${mapInfo.valueType}][]).reduce(
               (acc: ${fieldType}, [key, value]: [string, ${mapInfo.valueType}]) => {
                 if (value !== undefined) {
-                  acc[${i}] = ${readSnippet("value")};
+                  ${utils.globalThis}.Object.defineProperty(acc, ${i}, {
+                    value: ${readSnippet("value")},
+                    enumerable: true, configurable: true, writable: true,
+                  });
                 }
                 return acc;
               },

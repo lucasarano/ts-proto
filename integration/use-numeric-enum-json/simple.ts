@@ -151,7 +151,12 @@ export const Simple: MessageFns<Simple> = {
 
             const entry7 = Simple_StateMapEntry.decode(reader, reader.uint32());
             if (entry7.value !== undefined) {
-              message.stateMap[entry7.key] = entry7.value;
+              globalThis.Object.defineProperty(message.stateMap, entry7.key, {
+                value: entry7.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -209,7 +214,12 @@ export const Simple: MessageFns<Simple> = {
       if (entries.length > 0) {
         obj.stateMap = {};
         entries.forEach(([k, v]) => {
-          obj.stateMap[k] = stateEnumToJSON(v);
+          globalThis.Object.defineProperty(obj.stateMap, k, {
+            value: stateEnumToJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -228,7 +238,12 @@ export const Simple: MessageFns<Simple> = {
     message.stateMap = (globalThis.Object.entries(object.stateMap ?? {}) as [string, StateEnum][]).reduce(
       (acc: { [key: string]: StateEnum }, [key, value]: [string, StateEnum]) => {
         if (value !== undefined) {
-          acc[key] = value as StateEnum;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value as StateEnum,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

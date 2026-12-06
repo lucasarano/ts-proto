@@ -99,7 +99,12 @@ export const Todo: MessageFns<Todo> = {
 
             const entry5 = Todo_MapOfTimestampsEntry.decode(reader, reader.uint32());
             if (entry5.value !== undefined) {
-              message.mapOfTimestamps[entry5.key] = entry5.value;
+              globalThis.Object.defineProperty(message.mapOfTimestamps, entry5.key, {
+                value: entry5.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -178,7 +183,12 @@ export const Todo: MessageFns<Todo> = {
       if (entries.length > 0) {
         obj.mapOfTimestamps = {};
         entries.forEach(([k, v]) => {
-          obj.mapOfTimestamps[k] = v.toISOString();
+          globalThis.Object.defineProperty(obj.mapOfTimestamps, k, {
+            value: v.toISOString(),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -197,7 +207,12 @@ export const Todo: MessageFns<Todo> = {
     message.mapOfTimestamps = (globalThis.Object.entries(object.mapOfTimestamps ?? {}) as [string, Date][]).reduce(
       (acc: { [key: string]: Date }, [key, value]: [string, Date]) => {
         if (value !== undefined) {
-          acc[key] = value;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

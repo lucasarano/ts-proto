@@ -85,7 +85,12 @@ export const Proto2TestMessage: MessageFns<Proto2TestMessage> = {
 
             const entry4 = Proto2TestMessage_MapValueEntry.decode(reader, reader.uint32());
             if (entry4.value !== undefined && entry4.key !== undefined) {
-              message.mapValue[entry4.key] = entry4.value;
+              globalThis.Object.defineProperty(message.mapValue, entry4.key, {
+                value: entry4.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -139,7 +144,12 @@ export const Proto2TestMessage: MessageFns<Proto2TestMessage> = {
       if (entries.length > 0) {
         obj.mapValue = {};
         entries.forEach(([k, v]) => {
-          obj.mapValue[k] = v;
+          globalThis.Object.defineProperty(obj.mapValue, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -157,7 +167,12 @@ export const Proto2TestMessage: MessageFns<Proto2TestMessage> = {
     message.mapValue = (globalThis.Object.entries(object.mapValue ?? {}) as [string, string][]).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = globalThis.String(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: globalThis.String(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

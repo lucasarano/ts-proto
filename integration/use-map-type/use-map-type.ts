@@ -333,31 +333,56 @@ export const Maps: MessageFns<Maps> = {
     if (message.strToEntity?.size) {
       obj.strToEntity = {};
       message.strToEntity.forEach((v, k) => {
-        obj.strToEntity[k] = Entity.toJSON(v);
+        globalThis.Object.defineProperty(obj.strToEntity, k, {
+          value: Entity.toJSON(v),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     if (message.int32ToInt32?.size) {
       obj.int32ToInt32 = {};
       message.int32ToInt32.forEach((v, k) => {
-        obj.int32ToInt32[k] = Math.round(v);
+        globalThis.Object.defineProperty(obj.int32ToInt32, k, {
+          value: Math.round(v),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     if (message.stringToBytes?.size) {
       obj.stringToBytes = {};
       message.stringToBytes.forEach((v, k) => {
-        obj.stringToBytes[k] = base64FromBytes(v);
+        globalThis.Object.defineProperty(obj.stringToBytes, k, {
+          value: base64FromBytes(v),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     if (message.int64ToInt64?.size) {
       obj.int64ToInt64 = {};
       message.int64ToInt64.forEach((v, k) => {
-        obj.int64ToInt64[k] = Math.round(v);
+        globalThis.Object.defineProperty(obj.int64ToInt64, k, {
+          value: Math.round(v),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     if (message.mapOfTimestamps?.size) {
       obj.mapOfTimestamps = {};
       message.mapOfTimestamps.forEach((v, k) => {
-        obj.mapOfTimestamps[k] = v.toISOString();
+        globalThis.Object.defineProperty(obj.mapOfTimestamps, k, {
+          value: v.toISOString(),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     if (message.struct !== undefined) {

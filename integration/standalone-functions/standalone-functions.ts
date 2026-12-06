@@ -70,7 +70,12 @@ export function parentDecode(input: BinaryReader | Uint8Array, length?: number):
 
           const entry1 = parent_ChildrenEntryDecode(reader, reader.uint32());
           if (entry1.value !== undefined) {
-            message.children[entry1.key] = entry1.value;
+            globalThis.Object.defineProperty(message.children, entry1.key, {
+              value: entry1.value,
+              enumerable: true,
+              configurable: true,
+              writable: true,
+            });
           }
           continue;
         }
@@ -134,7 +139,12 @@ export function parentToJSON(message: Parent): unknown {
     if (entries.length > 0) {
       obj.children = {};
       entries.forEach(([k, v]) => {
-        obj.children[k] = parent_ChildToJSON(v);
+        globalThis.Object.defineProperty(obj.children, k, {
+          value: parent_ChildToJSON(v),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
   }
@@ -155,7 +165,12 @@ export function parentFromPartial<I extends Exact<DeepPartial<Parent>, I>>(objec
   message.children = (globalThis.Object.entries(object.children ?? {}) as [string, Parent_Child][]).reduce(
     (acc: { [key: string]: Parent_Child }, [key, value]: [string, Parent_Child]) => {
       if (value !== undefined) {
-        acc[key] = parent_ChildFromPartial(value);
+        globalThis.Object.defineProperty(acc, key, {
+          value: parent_ChildFromPartial(value),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       }
       return acc;
     },

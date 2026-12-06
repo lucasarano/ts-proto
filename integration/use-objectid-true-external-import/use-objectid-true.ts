@@ -99,7 +99,12 @@ export const Todo: MessageFns<Todo> = {
 
             const entry5 = Todo_MapOfOidsEntry.decode(reader, reader.uint32());
             if (entry5.value !== undefined) {
-              message.mapOfOids[entry5.key] = entry5.value;
+              globalThis.Object.defineProperty(message.mapOfOids, entry5.key, {
+                value: entry5.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -178,7 +183,12 @@ export const Todo: MessageFns<Todo> = {
       if (entries.length > 0) {
         obj.mapOfOids = {};
         entries.forEach(([k, v]) => {
-          obj.mapOfOids[k] = v.toString();
+          globalThis.Object.defineProperty(obj.mapOfOids, k, {
+            value: v.toString(),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -199,7 +209,12 @@ export const Todo: MessageFns<Todo> = {
     message.mapOfOids = (globalThis.Object.entries(object.mapOfOids ?? {}) as [string, mongodb.ObjectId][]).reduce(
       (acc: { [key: string]: mongodb.ObjectId }, [key, value]: [string, mongodb.ObjectId]) => {
         if (value !== undefined) {
-          acc[key] = value as mongodb.ObjectId;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value as mongodb.ObjectId,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

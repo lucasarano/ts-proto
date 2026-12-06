@@ -1330,7 +1330,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry1 = SimpleWithMap_EntitiesByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.entitiesById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.entitiesById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1341,7 +1346,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry2 = SimpleWithMap_NameLookupEntry.decode(reader, reader.uint32());
             if (entry2.value !== undefined) {
-              message.nameLookup[entry2.key] = entry2.value;
+              globalThis.Object.defineProperty(message.nameLookup, entry2.key, {
+                value: entry2.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1352,7 +1362,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry3 = SimpleWithMap_IntLookupEntry.decode(reader, reader.uint32());
             if (entry3.value !== undefined) {
-              message.intLookup[entry3.key] = entry3.value;
+              globalThis.Object.defineProperty(message.intLookup, entry3.key, {
+                value: entry3.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1363,7 +1378,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry4 = SimpleWithMap_MapOfTimestampsEntry.decode(reader, reader.uint32());
             if (entry4.value !== undefined) {
-              message.mapOfTimestamps[entry4.key] = entry4.value;
+              globalThis.Object.defineProperty(message.mapOfTimestamps, entry4.key, {
+                value: entry4.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1374,7 +1394,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry5 = SimpleWithMap_MapOfBytesEntry.decode(reader, reader.uint32());
             if (entry5.value !== undefined) {
-              message.mapOfBytes[entry5.key] = entry5.value;
+              globalThis.Object.defineProperty(message.mapOfBytes, entry5.key, {
+                value: entry5.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1385,7 +1410,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry6 = SimpleWithMap_MapOfStringValuesEntry.decode(reader, reader.uint32());
             if (entry6.value !== undefined) {
-              message.mapOfStringValues[entry6.key] = entry6.value;
+              globalThis.Object.defineProperty(message.mapOfStringValues, entry6.key, {
+                value: entry6.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1396,7 +1426,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry7 = SimpleWithMap_LongLookupEntry.decode(reader, reader.uint32());
             if (entry7.value !== undefined) {
-              message.longLookup[entry7.key] = entry7.value;
+              globalThis.Object.defineProperty(message.longLookup, entry7.key, {
+                value: entry7.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -1522,7 +1557,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.entitiesById = {};
         entries.forEach(([k, v]) => {
-          obj.entitiesById[k] = Entity.toJSON(v);
+          globalThis.Object.defineProperty(obj.entitiesById, k, {
+            value: Entity.toJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1531,7 +1571,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.nameLookup = {};
         entries.forEach(([k, v]) => {
-          obj.nameLookup[k] = v;
+          globalThis.Object.defineProperty(obj.nameLookup, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1540,7 +1585,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.intLookup = {};
         entries.forEach(([k, v]) => {
-          obj.intLookup[k] = Math.round(v);
+          globalThis.Object.defineProperty(obj.intLookup, k, {
+            value: Math.round(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1549,7 +1599,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.mapOfTimestamps = {};
         entries.forEach(([k, v]) => {
-          obj.mapOfTimestamps[k] = v.toISOString();
+          globalThis.Object.defineProperty(obj.mapOfTimestamps, k, {
+            value: v.toISOString(),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1558,7 +1613,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.mapOfBytes = {};
         entries.forEach(([k, v]) => {
-          obj.mapOfBytes[k] = base64FromBytes(v);
+          globalThis.Object.defineProperty(obj.mapOfBytes, k, {
+            value: base64FromBytes(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1567,7 +1627,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.mapOfStringValues = {};
         entries.forEach(([k, v]) => {
-          obj.mapOfStringValues[k] = v;
+          globalThis.Object.defineProperty(obj.mapOfStringValues, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1576,7 +1641,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.longLookup = {};
         entries.forEach(([k, v]) => {
-          obj.longLookup[k] = Math.round(v);
+          globalThis.Object.defineProperty(obj.longLookup, k, {
+            value: Math.round(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -1591,7 +1661,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.entitiesById = (globalThis.Object.entries(object.entitiesById ?? {}) as [string, Entity][]).reduce(
       (acc: { [key: number]: Entity }, [key, value]: [string, Entity]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = Entity.fromPartial(value);
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: Entity.fromPartial(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -1600,7 +1675,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.nameLookup = (globalThis.Object.entries(object.nameLookup ?? {}) as [string, string][]).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = globalThis.String(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: globalThis.String(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -1609,7 +1689,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.intLookup = (globalThis.Object.entries(object.intLookup ?? {}) as [string, number][]).reduce(
       (acc: { [key: number]: number }, [key, value]: [string, number]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = globalThis.Number(value);
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: globalThis.Number(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -1618,7 +1703,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.mapOfTimestamps = (globalThis.Object.entries(object.mapOfTimestamps ?? {}) as [string, Date][]).reduce(
       (acc: { [key: string]: Date }, [key, value]: [string, Date]) => {
         if (value !== undefined) {
-          acc[key] = value;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -1627,7 +1717,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.mapOfBytes = (globalThis.Object.entries(object.mapOfBytes ?? {}) as [string, Uint8Array][]).reduce(
       (acc: { [key: string]: Uint8Array }, [key, value]: [string, Uint8Array]) => {
         if (value !== undefined) {
-          acc[key] = value;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -1637,7 +1732,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       (globalThis.Object.entries(object.mapOfStringValues ?? {}) as [string, string | undefined][]).reduce(
         (acc: { [key: string]: string | undefined }, [key, value]: [string, string | undefined]) => {
           if (value !== undefined) {
-            acc[key] = value;
+            globalThis.Object.defineProperty(acc, key, {
+              value: value,
+              enumerable: true,
+              configurable: true,
+              writable: true,
+            });
           }
           return acc;
         },
@@ -1646,7 +1746,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.longLookup = (globalThis.Object.entries(object.longLookup ?? {}) as [string, number][]).reduce(
       (acc: { [key: number]: number }, [key, value]: [string, number]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = globalThis.Number(value);
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: globalThis.Number(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -2307,7 +2412,12 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
 
             const entry1 = SimpleWithSnakeCaseMap_EntitiesByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.entitiesById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.entitiesById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -2362,7 +2472,12 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
       if (entries.length > 0) {
         obj.entitiesById = {};
         entries.forEach(([k, v]) => {
-          obj.entitiesById[k] = Entity.toJSON(v);
+          globalThis.Object.defineProperty(obj.entitiesById, k, {
+            value: Entity.toJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -2377,7 +2492,12 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
     message.entitiesById = (globalThis.Object.entries(object.entitiesById ?? {}) as [string, Entity][]).reduce(
       (acc: { [key: number]: Entity }, [key, value]: [string, Entity]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = Entity.fromPartial(value);
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: Entity.fromPartial(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -2514,7 +2634,12 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
 
             const entry1 = SimpleWithMapOfEnums_EnumsByIdEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.enumsById[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.enumsById, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -2569,7 +2694,12 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
       if (entries.length > 0) {
         obj.enumsById = {};
         entries.forEach(([k, v]) => {
-          obj.enumsById[k] = stateEnumToJSON(v);
+          globalThis.Object.defineProperty(obj.enumsById, k, {
+            value: stateEnumToJSON(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -2584,7 +2714,12 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
     message.enumsById = (globalThis.Object.entries(object.enumsById ?? {}) as [string, StateEnum][]).reduce(
       (acc: { [key: number]: StateEnum }, [key, value]: [string, StateEnum]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = value as StateEnum;
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: value as StateEnum,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

@@ -246,7 +246,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry2 = SimpleWithMap_NameLookupEntry.decode(reader, reader.uint32());
             if (entry2.value !== undefined) {
-              message.nameLookup[entry2.key] = entry2.value;
+              globalThis.Object.defineProperty(message.nameLookup, entry2.key, {
+                value: entry2.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -257,7 +262,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
 
             const entry3 = SimpleWithMap_IntLookupEntry.decode(reader, reader.uint32());
             if (entry3.value !== undefined) {
-              message.intLookup[entry3.key] = entry3.value;
+              globalThis.Object.defineProperty(message.intLookup, entry3.key, {
+                value: entry3.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -333,7 +343,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.nameLookup = {};
         entries.forEach(([k, v]) => {
-          obj.nameLookup[k] = v;
+          globalThis.Object.defineProperty(obj.nameLookup, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -342,14 +357,24 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
       if (entries.length > 0) {
         obj.intLookup = {};
         entries.forEach(([k, v]) => {
-          obj.intLookup[k] = Math.round(v);
+          globalThis.Object.defineProperty(obj.intLookup, k, {
+            value: Math.round(v),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
     if (message.longLookup?.size) {
       obj.longLookup = {};
       message.longLookup.forEach((v, k) => {
-        obj.longLookup[k.toString()] = v.toString();
+        globalThis.Object.defineProperty(obj.longLookup, k.toString(), {
+          value: v.toString(),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     return obj;
@@ -363,7 +388,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.nameLookup = (globalThis.Object.entries(object.nameLookup ?? {}) as [string, string][]).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = globalThis.String(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: globalThis.String(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },
@@ -372,7 +402,12 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     message.intLookup = (globalThis.Object.entries(object.intLookup ?? {}) as [string, number][]).reduce(
       (acc: { [key: number]: number }, [key, value]: [string, number]) => {
         if (value !== undefined) {
-          acc[globalThis.Number(key)] = globalThis.Number(value);
+          globalThis.Object.defineProperty(acc, globalThis.Number(key), {
+            value: globalThis.Number(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

@@ -142,7 +142,12 @@ export const PointMap: MessageFns<PointMap> = {
 
             const entry1 = PointMap_PointsEntry.decode(reader, reader.uint32());
             if (entry1.value !== undefined) {
-              message.points[entry1.key] = entry1.value;
+              globalThis.Object.defineProperty(message.points, entry1.key, {
+                value: entry1.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -184,7 +189,12 @@ export const PointMap: MessageFns<PointMap> = {
       if (entries.length > 0) {
         obj.points = {};
         entries.forEach(([k, v]) => {
-          obj.points[k] = v !== undefined && v !== null ? base64FromBytes(v) : undefined;
+          globalThis.Object.defineProperty(obj.points, k, {
+            value: v !== undefined && v !== null ? base64FromBytes(v) : undefined,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -199,7 +209,12 @@ export const PointMap: MessageFns<PointMap> = {
     message.points = (globalThis.Object.entries(object.points ?? {}) as [string, Buffer | undefined][]).reduce(
       (acc: { [key: string]: Buffer | undefined }, [key, value]: [string, Buffer | undefined]) => {
         if (value !== undefined) {
-          acc[key] = value;
+          globalThis.Object.defineProperty(acc, key, {
+            value: value,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

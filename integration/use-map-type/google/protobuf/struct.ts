@@ -175,7 +175,12 @@ export const Struct: MessageFns<Struct> & StructWrapperFns = {
     if (message.fields?.size) {
       obj.fields = {};
       message.fields.forEach((v, k) => {
-        obj.fields[k] = v;
+        globalThis.Object.defineProperty(obj.fields, k, {
+          value: v,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     return obj;

@@ -169,7 +169,12 @@ export const TPartial: MessageFns<TPartial> = {
               if (message.map === undefined) {
                 message.map = {};
               }
-              message.map![entry3.key] = entry3.value;
+              globalThis.Object.defineProperty(message.map!, entry3.key, {
+                value: entry3.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -295,7 +300,12 @@ export const TPartial: MessageFns<TPartial> = {
       if (entries.length > 0) {
         obj.map = {};
         entries.forEach(([k, v]) => {
-          obj.map[k] = v;
+          globalThis.Object.defineProperty(obj.map, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -326,7 +336,12 @@ export const TPartial: MessageFns<TPartial> = {
       : (globalThis.Object.entries(object.map ?? {}) as [string, string][]).reduce(
         (acc: { [key: string]: string }, [key, value]: [string, string]) => {
           if (value !== undefined) {
-            acc[key] = globalThis.String(value);
+            globalThis.Object.defineProperty(acc, key, {
+              value: globalThis.String(value),
+              enumerable: true,
+              configurable: true,
+              writable: true,
+            });
           }
           return acc;
         },

@@ -131,7 +131,12 @@ export const Proto3TestMessage: MessageFns<Proto3TestMessage> = {
             if (
               entry7.value !== undefined && entry7.value !== null && entry7.key !== undefined && entry7.key !== null
             ) {
-              message.mapValue[entry7.key] = entry7.value;
+              globalThis.Object.defineProperty(message.mapValue, entry7.key, {
+                value: entry7.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -197,7 +202,12 @@ export const Proto3TestMessage: MessageFns<Proto3TestMessage> = {
       if (entries.length > 0) {
         obj.mapValue = {};
         entries.forEach(([k, v]) => {
-          obj.mapValue[k] = v;
+          globalThis.Object.defineProperty(obj.mapValue, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -218,7 +228,12 @@ export const Proto3TestMessage: MessageFns<Proto3TestMessage> = {
     message.mapValue = (globalThis.Object.entries(object.mapValue ?? {}) as [string, string][]).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = globalThis.String(value);
+          globalThis.Object.defineProperty(acc, key, {
+            value: globalThis.String(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

@@ -375,7 +375,12 @@ export const Numbers: MessageFns<Numbers> = {
     if (message.longLookup?.size) {
       obj.longLookup = {};
       message.longLookup.forEach((v, k) => {
-        obj.longLookup[k.toString()] = v.toString();
+        globalThis.Object.defineProperty(obj.longLookup, k.toString(), {
+          value: v.toString(),
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
       });
     }
     return obj;

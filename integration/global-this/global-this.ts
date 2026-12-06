@@ -88,7 +88,12 @@ export const Object: MessageFns<Object> = {
 
             const entry2 = Object_MetadataEntry.decode(reader, reader.uint32());
             if (entry2.value !== undefined) {
-              message.metadata[entry2.key] = entry2.value;
+              gt.Object.defineProperty(message.metadata, entry2.key, {
+                value: entry2.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -134,7 +139,7 @@ export const Object: MessageFns<Object> = {
       if (entries.length > 0) {
         obj.metadata = {};
         entries.forEach(([k, v]) => {
-          obj.metadata[k] = v;
+          gt.Object.defineProperty(obj.metadata, k, { value: v, enumerable: true, configurable: true, writable: true });
         });
       }
     }
@@ -150,7 +155,12 @@ export const Object: MessageFns<Object> = {
     message.metadata = (gt.Object.entries(object.metadata ?? {}) as [string, string][]).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = gt.String(value);
+          gt.Object.defineProperty(acc, key, {
+            value: gt.String(value),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         }
         return acc;
       },

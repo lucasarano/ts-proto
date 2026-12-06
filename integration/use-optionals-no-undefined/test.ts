@@ -455,7 +455,12 @@ export const OptionalsTest: MessageFns<OptionalsTest> = {
               if (message.translations === undefined) {
                 message.translations = {};
               }
-              message.translations![entry30.key] = entry30.value;
+              globalThis.Object.defineProperty(message.translations!, entry30.key, {
+                value: entry30.value,
+                enumerable: true,
+                configurable: true,
+                writable: true,
+              });
             }
             continue;
           }
@@ -646,7 +651,12 @@ export const OptionalsTest: MessageFns<OptionalsTest> = {
       if (entries.length > 0) {
         obj.translations = {};
         entries.forEach(([k, v]) => {
-          obj.translations[k] = v;
+          globalThis.Object.defineProperty(obj.translations, k, {
+            value: v,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
         });
       }
     }
@@ -689,7 +699,12 @@ export const OptionalsTest: MessageFns<OptionalsTest> = {
       : (globalThis.Object.entries(object.translations ?? {}) as [string, string][]).reduce(
         (acc: { [key: string]: string }, [key, value]: [string, string]) => {
           if (value !== undefined) {
-            acc[key] = globalThis.String(value);
+            globalThis.Object.defineProperty(acc, key, {
+              value: globalThis.String(value),
+              enumerable: true,
+              configurable: true,
+              writable: true,
+            });
           }
           return acc;
         },
