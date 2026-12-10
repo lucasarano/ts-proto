@@ -354,6 +354,13 @@ export function notDefaultCheck(
       const typeInfo = typeMap.get(field.typeName)!;
       const enumProto = typeInfo[2] as EnumDescriptorProto;
       const defaultEnum = enumProto.value.find((v) => v.number === defaultValue(ctx, field)) || enumProto.value[0];
+      // If the enum has no zero value, its first value is not the implicit default of a field
+      // that is set, so only skip the field when it is unset.
+      if (!enumProto.value.some((v) => v.number === 0)) {
+        return isOptional
+          ? code`${place} !== undefined ${withAndMaybeCheckIsNotNull(options, place)}`
+          : code`${place} !== undefined`;
+      }
       if (options.stringEnums) {
         const enumType = messageToTypeName(ctx, field.typeName);
         const enumValue = getEnumMemberName(ctx, enumProto, defaultEnum);

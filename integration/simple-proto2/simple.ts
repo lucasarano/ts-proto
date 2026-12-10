@@ -96,7 +96,7 @@ export const Issue56: MessageFns<Issue56> = {
 
   toJSON(message: Issue56): unknown {
     const obj: any = {};
-    if (message.test !== 1) {
+    if (message.test !== undefined) {
       obj.test = enumWithoutZeroToJSON(message.test);
     }
     return obj;

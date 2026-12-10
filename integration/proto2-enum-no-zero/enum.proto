@@ -1,0 +1,11 @@
+syntax = "proto2";
+package simple;
+
+enum Status {
+  SUCCESS = 1;
+  FAILURE = 2;
+}
+
+message Result {
+  optional Status status = 1;
+}
