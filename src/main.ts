@@ -20,6 +20,7 @@ import {
   generateGrpcMethodDesc,
   generateGrpcServiceDesc,
 } from "./generate-grpc-web";
+import { addOfficialGrpcWebMisc, generateOfficialGrpcMethodDesc } from "./generate-grpc-web-official";
 import {
   generateNestjsGrpcServiceMethodsDecorator,
   generateNestjsPackageDefinition,
@@ -446,6 +447,14 @@ export function generateFile(ctx: Context, fileDesc: FileDescriptorProto): [stri
               hasServerStreamingMethods = true;
             }
           });
+        } else if (options.outputClientImpl === "grpc-web-official") {
+          chunks.push(generateGrpcClientImpl(ctx, fileDesc, serviceDesc));
+          serviceDesc.method.forEach((method) => {
+            if (!method.clientStreaming) {
+              chunks.push(generateOfficialGrpcMethodDesc(ctx, fileDesc, serviceDesc, method));
+              hasServerStreamingMethods ||= method.serverStreaming;
+            }
+          });
         }
       }
     });
@@ -477,6 +486,8 @@ export function generateFile(ctx: Context, fileDesc: FileDescriptorProto): [stri
       chunks.push(generateRpcType(ctx, hasStreamingMethods));
     } else if (options.outputClientImpl === "grpc-web") {
       chunks.push(addGrpcWebMisc(ctx, hasServerStreamingMethods));
+    } else if (options.outputClientImpl === "grpc-web-official") {
+      chunks.push(addOfficialGrpcWebMisc(ctx, hasServerStreamingMethods));
     }
   }
 

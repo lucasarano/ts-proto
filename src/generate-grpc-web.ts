@@ -9,7 +9,13 @@ const share = imp("share@rxjs/operators");
 const take = imp("take@rxjs/operators");
 const BrowserHeaders = imp("BrowserHeaders@browser-headers");
 
-/** Generates a client that uses the `@improbable-web/grpc-web` library. */
+/** The type of the client methods' `metadata` argument, which comes from the library that makes the calls. */
+export function grpcWebMetadataType({ options }: Context): Code {
+  // `grpc` is imported by the code that `addGrpcWebMisc` generates
+  return options.outputClientImpl === "grpc-web-official" ? code`${imp("t:Metadata@grpc-web")}` : code`grpc.Metadata`;
+}
+
+/** Generates a client that uses the `@improbable-web/grpc-web` library, or the official `grpc-web` one. */
 export function generateGrpcClientImpl(
   ctx: Context,
   _fileDesc: FileDescriptorProto,
@@ -57,7 +63,7 @@ function generateRpcMethod(ctx: Context, serviceDesc: ServiceDescriptorProto, me
     return code`
     ${methodDesc.formattedName}(
       request: ${inputType},
-      metadata?: grpc.Metadata,
+      metadata?: ${grpcWebMetadataType(ctx)},
       ${useAbortSignal ? "abortSignal?: AbortSignal," : ""}
     ): ${returns} {
       throw new Error('ts-proto does not yet support client streaming!');
@@ -73,7 +79,7 @@ function generateRpcMethod(ctx: Context, serviceDesc: ServiceDescriptorProto, me
   return code`
     ${methodDesc.formattedName}(
       request: ${inputType},
-      metadata?: grpc.Metadata,
+      metadata?: ${grpcWebMetadataType(ctx)},
       ${useAbortSignal ? "abortSignal?: AbortSignal," : ""}
     ): ${returns} {
       return this.rpc.${method}(
@@ -150,7 +156,7 @@ export function generateGrpcMethodDesc(
   `;
 }
 
-function methodDescName(serviceDesc: ServiceDescriptorProto, methodDesc: MethodDescriptorProto): string {
+export function methodDescName(serviceDesc: ServiceDescriptorProto, methodDesc: MethodDescriptorProto): string {
   return `${serviceDesc.name}${methodDesc.name}Desc`;
 }
 

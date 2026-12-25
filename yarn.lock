@@ -4570,6 +4570,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"grpc-web@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "grpc-web@npm:2.1.1"
+  checksum: 10/fd0172ae70c7ae4155826715aabf1bd116def57e2e95bf8e62888209217a10cece1ee27c2ec5a06eac904688434070950fb0ccabc0ce52f29ff0f51ebd3982eb
+  languageName: node
+  linkType: hard
+
 "handlebars@npm:^4.7.7":
   version: 4.7.7
   resolution: "handlebars@npm:4.7.7"
@@ -8593,6 +8600,7 @@ __metadata:
     chokidar: "npm:^5.0.0"
     conventional-changelog-conventionalcommits: "npm:^10.4.0"
     dataloader: "npm:^2.2.3"
+    grpc-web: "npm:^2.1.1"
     jest: "npm:^30.5.1"
     jest-ts-webcompat-resolver: "npm:^1.0.1"
     long: "npm:^5.3.2"

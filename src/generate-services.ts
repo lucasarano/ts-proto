@@ -21,6 +21,7 @@ import {
 } from "./utils";
 import SourceInfo, { Fields } from "./sourceInfo";
 import { contextTypeVar } from "./main";
+import { grpcWebMetadataType } from "./generate-grpc-web";
 import { Context } from "./context";
 
 /**
@@ -59,14 +60,14 @@ export function generateService(
     // the grpc-web clients auto-`fromPartial` the input before handing off to grpc-web's
     // serde runtime, so it's okay to accept partial results from the client (unless
     // `fromPartial` is turned off)
-    const partialInput = options.outputClientImpl === "grpc-web" && options.outputPartialMethods;
+    const isGrpcWeb = options.outputClientImpl === "grpc-web" || options.outputClientImpl === "grpc-web-official";
+    const partialInput = isGrpcWeb && options.outputPartialMethods;
     const inputType = requestType(ctx, methodDesc, partialInput);
     params.push(code`request: ${inputType}`);
 
     // Use metadata as last argument for interface only configuration
-    if (options.outputClientImpl === "grpc-web") {
-      // We have to use grpc.Metadata where grpc will come from @improbable-eng
-      params.push(code`metadata?: grpc.Metadata`);
+    if (isGrpcWeb) {
+      params.push(code`metadata?: ${grpcWebMetadataType(ctx)}`);
     } else if (options.metadataType) {
       // custom `metadataType` has precedence over `addGrpcMetadata` that injects Metadata from grpc-js
       const Metadata = imp(options.metadataType);

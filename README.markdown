@@ -467,6 +467,18 @@ With `--ts_proto_opt=protoJsonFormat=false`, strict proto3 compliance is disable
 
   With `outputPartialMethods=false`, the client methods take complete messages instead of `DeepPartial`s, since there is no `fromPartial` to fill in the missing fields.
 
+- With `--ts_proto_opt=outputClientImpl=grpc-web-official`, the client implementations will use the official [grpc-web](https://github.com/grpc/grpc-web) library instead of `@improbable-eng/grpc-web`, which is in maintenance mode.
+
+  You'll need to add `grpc-web` 2.1 or later to your project's `package.json`; see the `integration/grpc-web-official` directory for a working example. The library uses `XMLHttpRequest`, so plain Node needs a polyfill for it.
+
+  The generated classes and methods have the same names as with `outputClientImpl=grpc-web`, with these differences:
+
+  - Metadata is a plain object, i.e. `{ authorization: token }` instead of `new grpc.Metadata({ authorization: token })`. Its keys are case-sensitive: with `Authorization` in the client's metadata and `authorization` in the call's, both values are sent.
+  - Calls fail with the `RpcError` of `grpc-web` instead of a `GrpcWebError`.
+  - `GrpcWebImpl` takes the options of `grpc-web`, i.e. `withCredentials` or `streamInterceptors`, and no `transport`, `debug` or `upStreamRetryCodes`.
+  - Messages are sent as `application/grpc-web-text` by default. Servers that don't support it, i.e. [Connect](https://connectrpc.com/docs/go/grpc-compatibility/), need `format: "binary"`, and then the messages of a stream only arrive when it ends.
+  - Since `grpc-web` 2.1.1, received messages over 4 MB fail with code 8 unless you pass `maxReceiveMessageSize: 0`.
+
 - With `--ts_proto_opt=returnObservable=true`, the return type of service methods will be `Observable<T>` instead of `Promise<T>`.
 
 - With`--ts_proto_opt=addGrpcMetadata=true`, the last argument of service methods will accept the grpc `Metadata` type, which contains additional information with the call (i.e. access tokens/etc.).
