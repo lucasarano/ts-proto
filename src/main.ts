@@ -1228,7 +1228,7 @@ function makeTimestampMethods(
           }
         `
         : code`
-        function fromJsonTimestamp(o: any): ${wrapTypeName(options, "Timestamp")} {
+        function fromJsonTimestamp(o: any): ${Timestamp} {
           if (o instanceof ${bytes.globalThis}.Date) {
             return ${toTimestamp}(o);
           } else if (typeof o === "string") {

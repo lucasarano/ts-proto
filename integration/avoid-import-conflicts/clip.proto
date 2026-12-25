@@ -1,0 +1,7 @@
+syntax = "proto3";
+package clip;
+import "google/protobuf/timestamp.proto";
+
+message Clip {
+  google.protobuf.Timestamp uploaded_at = 1;
+}

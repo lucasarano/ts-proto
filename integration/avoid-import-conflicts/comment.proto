@@ -1,0 +1,17 @@
+syntax = "proto3";
+package comment;
+import "google/protobuf/timestamp.proto";
+// Because of this import clip.ts is generated first, which timestamp-test.ts depends on
+import "clip.proto";
+
+// A position in a clip, not a point in time
+message Timestamp {
+  int32 minutes = 1;
+  int32 seconds = 2;
+}
+
+message Comment {
+  clip.Clip clip = 1;
+  Timestamp position = 2;
+  google.protobuf.Timestamp created_at = 3;
+}

@@ -24,8 +24,6 @@ async function main() {
 
   const options = optionsFromParameter(request.parameter);
   const typeMap = createTypeMap(request, options);
-  const utils = makeUtils(options);
-  const ctx: BaseContext = { typeMap, options, utils };
 
   let filesToGenerate: FileDescriptorProto[];
 
@@ -51,7 +49,9 @@ async function main() {
 
   const files = await Promise.all(
     filesToGenerate.map(async (file) => {
-      const [path, code] = generateFile({ ...ctx, currentFile: createFileContext(file) }, file);
+      // ts-poet remembers how it printed a helper and renamed its imports, so each file needs its own helpers
+      const utils = makeUtils(options);
+      const [path, code] = generateFile({ options, typeMap, utils, currentFile: createFileContext(file) }, file);
       const content = code.toString({ ...getTsPoetOpts(options, tsProtoVersion, protocVersion, file.name), path });
       return { name: path, content };
     }),

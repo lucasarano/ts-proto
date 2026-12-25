@@ -1,5 +1,6 @@
 import { Metadata } from "./metadata";
 import { Timestamp } from "./google/protobuf/timestamp";
+import { Timestamp as OwnTimestamp } from "./own-timestamp";
 
 const nov29: Timestamp = { seconds: 123456789, nanos: 234567890 };
 
@@ -47,6 +48,11 @@ describe("useDate=false", () => {
       seconds: 1780043713,
       nanos: 999999999,
     });
+  });
+
+  it("supports an own message named Timestamp", () => {
+    const own: OwnTimestamp = { time: nov29, timeZone: "UTC" };
+    expect(OwnTimestamp.fromJSON(OwnTimestamp.toJSON(own))).toEqual(own);
   });
 });
 
