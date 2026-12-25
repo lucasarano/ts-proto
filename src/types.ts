@@ -597,7 +597,18 @@ export function isEmptyType(typeName: string): boolean {
   return typeName === ".google.protobuf.Empty";
 }
 
+/** Whether `typeName` is a type of `google/protobuf/wrappers.proto` that `useWrapperTypes=false` keeps as a message. */
+export function isWrapperMessage(ctx: Context, typeName: string): boolean {
+  return (
+    !ctx.options.useWrapperTypes &&
+    /^\.google\.protobuf\.(Bool|Bytes|Double|Float|U?Int32|U?Int64|String)Value$/.test(typeName)
+  );
+}
+
 export function valueTypeName(ctx: Context, typeName: string): Code | undefined {
+  if (isWrapperMessage(ctx, typeName)) {
+    return undefined;
+  }
   switch (typeName) {
     case ".google.protobuf.StringValue":
       return code`string`;
@@ -643,7 +654,10 @@ export function valueTypeName(ctx: Context, typeName: string): Code | undefined 
   }
 }
 
-export function wrapperTypeName(typeName: string): string | undefined {
+export function wrapperTypeName(ctx: Context, typeName: string): string | undefined {
+  if (isWrapperMessage(ctx, typeName)) {
+    return undefined;
+  }
   switch (typeName) {
     case ".google.protobuf.StringValue":
     case ".google.protobuf.Int32Value":

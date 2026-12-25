@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package wrappers;
+
+import "google/protobuf/wrappers.proto";
+
+service WrapperService {
+  rpc ParseId (google.protobuf.StringValue) returns (google.protobuf.Int64Value);
+}
+
+message Wrappers {
+  google.protobuf.BoolValue bool = 1;
+  google.protobuf.BytesValue bytes = 2;
+  google.protobuf.DoubleValue double = 3;
+  google.protobuf.FloatValue float = 4;
+  google.protobuf.Int32Value int32 = 5;
+  google.protobuf.Int64Value int64 = 6;
+  google.protobuf.StringValue string = 7;
+  google.protobuf.UInt32Value uint32 = 8;
+  google.protobuf.UInt64Value uint64 = 9;
+  repeated google.protobuf.StringValue strings = 10;
+  map<string, google.protobuf.UInt64Value> uint64_map = 11;
+  oneof choice {
+    google.protobuf.StringValue name = 12;
+    google.protobuf.BytesValue data = 13;
+  }
+}

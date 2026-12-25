@@ -1,0 +1,1 @@
+useWrapperTypes=false,forceLong=bigint,outputServices=grpc-js

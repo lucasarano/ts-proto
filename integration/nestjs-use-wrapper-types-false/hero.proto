@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package hero;
+
+import "google/protobuf/wrappers.proto";
+
+service HeroService {
+  rpc FindByName (google.protobuf.StringValue) returns (Hero) {}
+  rpc UpdateHero (Hero) returns (Hero) {}
+}
+
+message Hero {
+  int32 id = 1;
+  google.protobuf.StringValue name = 2;
+  google.protobuf.BoolValue retired = 3;
+  repeated google.protobuf.StringValue aliases = 4;
+  map<string, google.protobuf.Int32Value> scores = 5;
+}

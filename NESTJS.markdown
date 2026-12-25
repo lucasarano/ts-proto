@@ -204,3 +204,9 @@ The `protoPath` setup keeps working, and stays the default.
   `nestJs=client,nestJs=server` is the same as `nestJs=true`.
 
 - With `--ts_proto_opt=exportCommonSymbols=false`, the plugin will not generate the export with the specified package name.
+
+- With `--ts_proto_opt=useWrapperTypes=false`, a field of a wrapper type such as `google.protobuf.StringValue` is typed as the message, i.e. `{ value: string }`, instead of as `string`. With the `protoPath` setup, protobufjs sends and expects the message, and throws `object expected` for a plain string.
+
+  As with other fields, the default `loader` leaves out default values that the other side didn't send, so a `false` can arrive as `{}`, and it reads 64-bit values as `Long`. Set the loader's `defaults` and `longs` to match the generated types.
+
+  With the `packageDefinition` setup, wrapper fields already work without this option. It only helps there if a method takes or returns a wrapper type directly.

@@ -95,6 +95,7 @@ import {
   isWholeNumber,
   isWithinOneOf,
   isWithinOneOfThatShouldBeUnion,
+  isWrapperMessage,
   notDefaultCheck,
   packedField,
   packedType,
@@ -2521,6 +2522,40 @@ function valueTypeFromJson(ctx: Context, field: FieldDescriptorProto, from: stri
   }
 }
 
+/**
+ * The field of a wrapper type that `useWrapperTypes=false` keeps as a message: `field` itself, or the value of a map.
+ *
+ * Its JSON is the plain value all the same, while the toJSON and fromJSON of the message itself use `{ value: "x" }`.
+ */
+function wrapperMessageField(
+  ctx: Context,
+  messageDesc: DescriptorProto,
+  field: FieldDescriptorProto,
+): FieldDescriptorProto | undefined {
+  const valueField = detectMapType(ctx, messageDesc, field)?.valueField ?? field;
+  return isWrapperMessage(ctx, valueField.typeName) ? valueField : undefined;
+}
+
+/** The default of the `value` field in a wrapper type. */
+function wrapperDefaultValue(ctx: Context, wrapper: FieldDescriptorProto): Code {
+  const [valueField] = (ctx.typeMap.get(wrapper.typeName)![2] as DescriptorProto).field;
+  const options = { ...ctx.options, noDefaultsForOptionals: false };
+  return code`${defaultValue({ ...ctx, options }, valueField)}`;
+}
+
+/** Converts the message of a wrapper type to its JSON. protobufjs leaves an unset `value` out, so it can be missing. */
+function wrapperMessageToJson(ctx: Context, wrapper: FieldDescriptorProto, from: string): Code {
+  const value = code`${from}.value ?? ${wrapperDefaultValue(ctx, wrapper)}`;
+  if (isBytesValueType(wrapper)) {
+    return code`${ctx.utils.base64FromBytes}(${value})`;
+  } else if (isLongValueTypeAsObject(ctx.options, wrapper)) {
+    return code`(${value}).toString()`;
+  } else if (isFloatingPoint(wrapper)) {
+    return code`${ctx.utils.floatToJson}(${value})`;
+  }
+  return value;
+}
+
 /** Whether `field` is a 64-bit wrapper type unwrapped to a `Long` or `bigint`, which JSON writes as a string. */
 function isLongValueTypeAsObject(options: Options, field: FieldDescriptorProto): boolean {
   return isLongValueType(field) && (options.forceLong === LongOption.LONG || options.forceLong === LongOption.BIGINT);
@@ -2635,9 +2670,15 @@ function generateFromJson(ctx: Context, fullName: string, fullTypeName: string, 
     const jsonProperty = getPropertyAccessor("object", jsonName);
     const jsonPropertyOptional = getPropertyAccessor("object", jsonName, true);
 
+    const wrapper = wrapperMessageField(ctx, messageDesc, field);
+
     // get code that extracts value from incoming object
     const readSnippet = (from: string): Code => {
-      if (isEnum(field)) {
+      if (wrapper) {
+        // The JSON is the plain value, but we also accept the message, which is what `JSON.stringify(message)` gives
+        const fromJson = getMessageMethod(ctx, wrapper.typeName, "fromJSON");
+        return code`${fromJson}(${utils.isObject}(${from}) ? ${from} : { value: ${from} })`;
+      } else if (isEnum(field)) {
         const fromJson = getEnumMethod(ctx, field.typeName, "FromJSON");
         return code`${fromJson}(${from})`;
       } else if (isPrimitive(field)) {
@@ -3140,8 +3181,12 @@ function generateToJson(
         ? code`${utils.globalThis}.Object.defineProperty(obj, "__proto__", { value: ${value}, enumerable: true });`
         : code`${jsonProperty} = ${value};`;
 
+    const wrapper = wrapperMessageField(ctx, messageDesc, field);
+
     const readSnippet = (from: string): Code => {
-      if (isEnum(field)) {
+      if (wrapper) {
+        return wrapperMessageToJson(ctx, wrapper, from);
+      } else if (isEnum(field)) {
         const toJson = getEnumMethod(ctx, field.typeName, "ToJSON");
         return code`${toJson}(${from})`;
       } else if (isObjectId(field) && options.useMongoObjectId) {
@@ -3368,8 +3413,12 @@ function generateFromPartial(ctx: Context, fullName: string, messageDesc: Descri
       currentSwitchTarget = undefined;
     }
 
+    const wrapper = wrapperMessageField(ctx, messageDesc, field);
+
     const readSnippet = (from: string): Code => {
-      if (
+      if (wrapper) {
+        return code`${getMessageMethod(ctx, wrapper.typeName, "fromPartial")}(${from})`;
+      } else if (
         (isLong(field) || isLongValueType(field)) &&
         options.forceLong === LongOption.LONG &&
         !isJsTypeFieldOption(options, field)

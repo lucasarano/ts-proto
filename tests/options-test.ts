@@ -93,6 +93,7 @@ describe("options", () => {
         "useReadonlyTypes": false,
         "useSnakeTypeName": true,
         "useUnknownForValue": false,
+        "useWrapperTypes": true,
       }
     `);
   });
@@ -207,6 +208,11 @@ describe("options", () => {
     expect(options).toMatchObject({
       useSnakeTypeName: false,
     });
+  });
+
+  it("useJsonWireFormat ignores useWrapperTypes=false", () => {
+    const options = optionsFromParameter("useJsonWireFormat=true,onlyTypes=true,useWrapperTypes=false");
+    expect(options).toMatchObject({ useWrapperTypes: true });
   });
 
   it("useJsonWireFormat implies useDate=string and stringEnums=true", () => {

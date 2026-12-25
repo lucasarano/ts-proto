@@ -117,6 +117,7 @@ export type Options = {
   useMapType: boolean;
   useReadonlyTypes: boolean;
   useUnknownForValue: boolean;
+  useWrapperTypes: boolean;
   useSnakeTypeName: boolean;
   outputExtensions: boolean;
   outputIndex: boolean;
@@ -201,6 +202,7 @@ export function defaultOptions(): Options {
     useMapType: false,
     useReadonlyTypes: false,
     useUnknownForValue: false,
+    useWrapperTypes: true,
     useSnakeTypeName: true,
     outputExtensions: false,
     outputIndex: false,
@@ -352,6 +354,8 @@ export function optionsFromParameter(parameter: string | undefined): Options {
       // useJsonWireFormat implies stringEnums=true and useDate=string
       options.stringEnums = true;
       options.useDate = DateOption.STRING;
+      // The JSON of a wrapper type is always the plain value
+      options.useWrapperTypes = true;
     }
   }
 

@@ -597,6 +597,14 @@ With `--ts_proto_opt=protoJsonFormat=false`, strict proto3 compliance is disable
 
 - With `--ts_proto_opt=useUnknownForValue=true`, `google.protobuf.Value` fields are typed as `unknown` instead of `any`, and so are the items of `google.protobuf.ListValue` and the values of `google.protobuf.Struct`. This makes TypeScript ask you to narrow the value before using it.
 
+- With `--ts_proto_opt=useWrapperTypes=false`, the types of `google/protobuf/wrappers.proto`, i.e. `google.protobuf.StringValue`, `BoolValue`, `BytesValue`, `DoubleValue`, `FloatValue`, `Int32Value`, `Int64Value`, `UInt32Value` and `UInt64Value`, are kept as messages. A `StringValue` field is then typed as `StringValue | undefined` and holds `{ value: "foo" }`, instead of `string | undefined`.
+
+  This is what NestJS sends and expects with `protoPath`, see the [nestjs readme](NESTJS.markdown). With `outputServices=grpc-js`, methods that take or return a wrapper type use the message as well.
+
+  In JSON these fields are still the plain value, i.e. `{ name: "foo" }`, because that is how Protobuf defines it. `fromJSON` accepts the message too. `StringValue.toJSON` called directly still returns `{ value: "foo" }`. The option has no effect with `useJsonWireFormat=true`.
+
+  `google.protobuf.FieldMask`, `Struct`, `Value`, `ListValue`, `Timestamp` and `Duration` are not part of this option.
+
 - With `--ts_proto_opt=useReadonlyTypes=true`, the generated types will be declared as immutable using typescript's `readonly` modifier.
 
 - With `--ts_proto_opt=useSnakeTypeName=false` will remove snake casing from types.
@@ -1054,6 +1062,8 @@ When calling toJSON, the value is not converted, because wrapper types are idiom
 ```typescript
 ExampleMessage.toJSON({ name: "foo" }); // => { name: 'foo' }
 ```
+
+To work with the messages instead, i.e. `{ name: { value: "foo" } }`, set `useWrapperTypes=false`.
 
 ## JSON Types (Struct Types)
 
