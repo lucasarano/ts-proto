@@ -401,7 +401,7 @@ export const HeroServiceDefinition = {
   },
 } as const;
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array, metadata?: Foo): Promise<Uint8Array>;
   clientStreamingRequest(
     service: string,

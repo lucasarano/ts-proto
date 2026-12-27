@@ -1,4 +1,4 @@
-import { DashStateClientImpl, GrpcWebError, GrpcWebImpl } from './example';
+import { DashStateClientImpl, GrpcWebError, GrpcWebImpl, Rpc } from './example';
 import { EMPTY } from 'rxjs';
 import { NodeHttpTransport } from '@improbable-eng/grpc-web-node-http-transport';
 
@@ -12,6 +12,13 @@ describe('grpc-web', () => {
     };
     const client = new DashStateClientImpl(rpc);
     client.UserSettings({});
+  });
+  it('exports the Rpc interface for custom implementations', () => {
+    const rpc: Rpc = {
+      unary: jest.fn(),
+      invoke: jest.fn(),
+    };
+    new DashStateClientImpl(rpc);
   });
   it('binds rpc function', () => {
     const rpc = {

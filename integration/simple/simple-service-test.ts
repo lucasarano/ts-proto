@@ -1,4 +1,4 @@
-import { PingRequest, PingServiceClientImpl } from './simple';
+import { PingRequest, PingServiceClientImpl, Rpc } from './simple';
 
 describe('simple', () => {
   it('binds rpc function', () => {
@@ -8,6 +8,13 @@ describe('simple', () => {
     const client = new PingServiceClientImpl(rpc);
     const ping = client.ping;
     ping(PingRequest.fromPartial({}));
+  })
+  it('exports the Rpc interface for custom implementations', async () => {
+    const rpc: Rpc = {
+      request: async (): Promise<Uint8Array> => new Uint8Array(0),
+    };
+    const client = new PingServiceClientImpl(rpc);
+    await client.ping(PingRequest.fromPartial({}));
   })
   it('overrides service id correctly', async () => {
     const customServiceID = 'custom-service-id';

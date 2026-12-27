@@ -196,7 +196,7 @@ export class EchoClientImpl implements Echo {
   }
 }
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array): Observable<Uint8Array>;
   clientStreamingRequest(service: string, method: string, data: Observable<Uint8Array>): Observable<Uint8Array>;
   serverStreamingRequest(service: string, method: string, data: Uint8Array): Observable<Uint8Array>;

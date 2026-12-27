@@ -419,9 +419,9 @@ function generateCachingRpcMethod(
  * This also requires clientStreamingRequest, serverStreamingRequest and
  * bidirectionalStreamingRequest methods if any of the RPCs is streaming.
  *
- * We don't export this because if a project uses multiple `*.proto` files,
- * we don't want our the barrel imports in `index.ts` to have multiple `Rpc`
- * types.
+ * We only export this with `exportCommonSymbols=true` (the default), because if
+ * a project uses multiple `*.proto` files, we don't want the barrel imports in
+ * `index.ts` to have multiple `Rpc` types.
  */
 export function generateRpcType(ctx: Context, hasStreamingMethods: boolean): Code {
   const { options } = ctx;
@@ -461,8 +461,9 @@ export function generateRpcType(ctx: Context, hasStreamingMethods: boolean): Cod
       code`${observable}<Uint8Array>`,
     ]);
   }
+  const maybeExport = ctx.options.exportCommonSymbols ? "export" : "";
   const chunks: Code[] = [];
-  chunks.push(code`    interface Rpc${maybeContext} {`);
+  chunks.push(code`    ${maybeExport} interface Rpc${maybeContext} {`);
   methods.forEach((method) => {
     chunks.push(code`
       ${method[0]}(

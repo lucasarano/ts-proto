@@ -173,7 +173,8 @@ function generateGrpcWebRpcType(ctx: Context, returnObservable: boolean, hasStre
   const { options } = ctx;
   const { useAbortSignal } = options;
 
-  chunks.push(code`interface Rpc {`);
+  const maybeExport = options.exportCommonSymbols ? "export" : "";
+  chunks.push(code`${maybeExport} interface Rpc {`);
 
   const wrapper = returnObservable ? observableType(ctx) : "Promise";
   chunks.push(code`

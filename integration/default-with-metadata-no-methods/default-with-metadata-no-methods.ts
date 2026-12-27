@@ -25,6 +25,6 @@ export class BasicServiceClientImpl implements BasicService {
   }
 }
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array, metadata?: Metadata): Promise<Uint8Array>;
 }

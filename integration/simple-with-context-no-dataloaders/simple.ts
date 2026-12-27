@@ -549,7 +549,7 @@ export class EntityServiceClientImpl<Context> implements EntityService<Context> 
   }
 }
 
-interface Rpc<Context> {
+export interface Rpc<Context> {
   request(ctx: Context, service: string, method: string, data: Uint8Array): Promise<Uint8Array>;
 }
 

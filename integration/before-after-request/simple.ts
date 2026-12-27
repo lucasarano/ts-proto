@@ -527,7 +527,7 @@ export const FooServiceDefinition = {
   },
 } as const;
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array): Promise<Uint8Array>;
   beforeRequest?<T extends { [k in keyof T]: unknown }>(service: string, method: string, request: T): void;
   afterResponse?<T extends { [k in keyof T]: unknown }>(service: string, method: string, response: T): void;

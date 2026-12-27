@@ -185,7 +185,7 @@ export class BasicServiceClientImpl implements BasicService {
   }
 }
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array): Promise<Uint8Array>;
   afterResponse?<T extends { [k in keyof T]: unknown }>(service: string, method: string, response: T): void;
   handleError?(service: string, method: string, error: globalThis.Error): globalThis.Error;

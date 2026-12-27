@@ -166,7 +166,7 @@ export class EchoerClientImpl implements Echoer {
   }
 }
 
-interface Rpc {
+export interface Rpc {
   request(service: string, method: string, data: Uint8Array, abortSignal?: AbortSignal): Promise<Uint8Array>;
   clientStreamingRequest(
     service: string,
