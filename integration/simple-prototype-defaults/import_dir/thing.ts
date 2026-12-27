@@ -34,7 +34,7 @@ export const ImportedThing: MessageFns<ImportedThing> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseImportedThing()) as ImportedThing;
+      const message = globalThis.Object.create(createBaseImportedThing()) as ImportedThing;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -80,7 +80,7 @@ export const ImportedThing: MessageFns<ImportedThing> = {
     return ImportedThing.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<ImportedThing>, I>>(object: I): ImportedThing {
-    const message = Object.create(createBaseImportedThing()) as ImportedThing;
+    const message = globalThis.Object.create(createBaseImportedThing()) as ImportedThing;
     message.createdAt = object.createdAt ?? undefined;
     return message;
   },

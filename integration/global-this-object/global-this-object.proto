@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package storage;
+
+// Named like the global `Object`, as in google.storage.v2
+message Object {
+  string name = 1;
+  int64 size = 2;
+}
+
+message GetObjectRequest {
+  string name = 1;
+}
+
+service StorageService {
+  rpc GetObject(GetObjectRequest) returns (Object);
+}

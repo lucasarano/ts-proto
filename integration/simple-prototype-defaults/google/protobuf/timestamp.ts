@@ -139,7 +139,7 @@ export const Timestamp: MessageFns<Timestamp> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseTimestamp()) as Timestamp;
+      const message = globalThis.Object.create(createBaseTimestamp()) as Timestamp;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -189,7 +189,7 @@ export const Timestamp: MessageFns<Timestamp> = {
     return Timestamp.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Timestamp>, I>>(object: I): Timestamp {
-    const message = Object.create(createBaseTimestamp()) as Timestamp;
+    const message = globalThis.Object.create(createBaseTimestamp()) as Timestamp;
     message.seconds = object.seconds ?? 0;
     message.nanos = object.nanos ?? 0;
     return message;

@@ -383,7 +383,7 @@ export const Simple: MessageFns<Simple> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimple()) as Simple;
+      const message = globalThis.Object.create(createBaseSimple()) as Simple;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -603,7 +603,7 @@ export const Simple: MessageFns<Simple> = {
     return Simple.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Simple>, I>>(object: I): Simple {
-    const message = Object.create(createBaseSimple()) as Simple;
+    const message = globalThis.Object.create(createBaseSimple()) as Simple;
     message.name = object.name ?? "";
     message.age = object.age ?? 0;
     message.createdAt = object.createdAt ?? undefined;
@@ -649,7 +649,7 @@ export const Child: MessageFns<Child> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseChild()) as Child;
+      const message = globalThis.Object.create(createBaseChild()) as Child;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -703,7 +703,7 @@ export const Child: MessageFns<Child> = {
     return Child.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Child>, I>>(object: I): Child {
-    const message = Object.create(createBaseChild()) as Child;
+    const message = globalThis.Object.create(createBaseChild()) as Child;
     message.name = object.name ?? "";
     message.type = object.type ?? 0;
     return message;
@@ -737,7 +737,7 @@ export const Nested: MessageFns<Nested> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseNested()) as Nested;
+      const message = globalThis.Object.create(createBaseNested()) as Nested;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -803,7 +803,7 @@ export const Nested: MessageFns<Nested> = {
     return Nested.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Nested>, I>>(object: I): Nested {
-    const message = Object.create(createBaseNested()) as Nested;
+    const message = globalThis.Object.create(createBaseNested()) as Nested;
     message.name = object.name ?? "";
     message.message = (object.message !== undefined && object.message !== null)
       ? Nested_InnerMessage.fromPartial(object.message)
@@ -837,7 +837,7 @@ export const Nested_InnerMessage: MessageFns<Nested_InnerMessage> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseNested_InnerMessage()) as Nested_InnerMessage;
+      const message = globalThis.Object.create(createBaseNested_InnerMessage()) as Nested_InnerMessage;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -891,7 +891,7 @@ export const Nested_InnerMessage: MessageFns<Nested_InnerMessage> = {
     return Nested_InnerMessage.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Nested_InnerMessage>, I>>(object: I): Nested_InnerMessage {
-    const message = Object.create(createBaseNested_InnerMessage()) as Nested_InnerMessage;
+    const message = globalThis.Object.create(createBaseNested_InnerMessage()) as Nested_InnerMessage;
     message.name = object.name ?? "";
     message.deep = (object.deep !== undefined && object.deep !== null)
       ? Nested_InnerMessage_DeepMessage.fromPartial(object.deep)
@@ -921,7 +921,9 @@ export const Nested_InnerMessage_DeepMessage: MessageFns<Nested_InnerMessage_Dee
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseNested_InnerMessage_DeepMessage()) as Nested_InnerMessage_DeepMessage;
+      const message = globalThis.Object.create(
+        createBaseNested_InnerMessage_DeepMessage(),
+      ) as Nested_InnerMessage_DeepMessage;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -963,7 +965,9 @@ export const Nested_InnerMessage_DeepMessage: MessageFns<Nested_InnerMessage_Dee
   fromPartial<I extends Exact<DeepPartial<Nested_InnerMessage_DeepMessage>, I>>(
     object: I,
   ): Nested_InnerMessage_DeepMessage {
-    const message = Object.create(createBaseNested_InnerMessage_DeepMessage()) as Nested_InnerMessage_DeepMessage;
+    const message = globalThis.Object.create(
+      createBaseNested_InnerMessage_DeepMessage(),
+    ) as Nested_InnerMessage_DeepMessage;
     message.name = object.name ?? "";
     return message;
   },
@@ -993,7 +997,7 @@ export const OneOfMessage: MessageFns<OneOfMessage> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseOneOfMessage()) as OneOfMessage;
+      const message = globalThis.Object.create(createBaseOneOfMessage()) as OneOfMessage;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1047,7 +1051,7 @@ export const OneOfMessage: MessageFns<OneOfMessage> = {
     return OneOfMessage.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<OneOfMessage>, I>>(object: I): OneOfMessage {
-    const message = Object.create(createBaseOneOfMessage()) as OneOfMessage;
+    const message = globalThis.Object.create(createBaseOneOfMessage()) as OneOfMessage;
     message.first = object.first ?? undefined;
     message.last = object.last ?? undefined;
     return message;
@@ -1090,7 +1094,7 @@ export const SimpleWithWrappers: MessageFns<SimpleWithWrappers> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithWrappers()) as SimpleWithWrappers;
+      const message = globalThis.Object.create(createBaseSimpleWithWrappers()) as SimpleWithWrappers;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1192,7 +1196,7 @@ export const SimpleWithWrappers: MessageFns<SimpleWithWrappers> = {
     return SimpleWithWrappers.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleWithWrappers>, I>>(object: I): SimpleWithWrappers {
-    const message = Object.create(createBaseSimpleWithWrappers()) as SimpleWithWrappers;
+    const message = globalThis.Object.create(createBaseSimpleWithWrappers()) as SimpleWithWrappers;
     message.name = object.name ?? undefined;
     message.age = object.age ?? undefined;
     message.enabled = object.enabled ?? undefined;
@@ -1224,7 +1228,7 @@ export const Entity: MessageFns<Entity> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseEntity()) as Entity;
+      const message = globalThis.Object.create(createBaseEntity()) as Entity;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1264,7 +1268,7 @@ export const Entity: MessageFns<Entity> = {
     return Entity.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Entity>, I>>(object: I): Entity {
-    const message = Object.create(createBaseEntity()) as Entity;
+    const message = globalThis.Object.create(createBaseEntity()) as Entity;
     message.id = object.id ?? 0;
     return message;
   },
@@ -1319,7 +1323,7 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap()) as SimpleWithMap;
+      const message = globalThis.Object.create(createBaseSimpleWithMap()) as SimpleWithMap;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1587,7 +1591,7 @@ export const SimpleWithMap: MessageFns<SimpleWithMap> = {
     return SimpleWithMap.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap>, I>>(object: I): SimpleWithMap {
-    const message = Object.create(createBaseSimpleWithMap()) as SimpleWithMap;
+    const message = globalThis.Object.create(createBaseSimpleWithMap()) as SimpleWithMap;
     message.entitiesById = (globalThis.Object.entries(object.entitiesById ?? {}) as [string, Entity][]).reduce(
       (acc: { [key: number]: Entity }, [key, value]: [string, Entity]) => {
         if (value !== undefined) {
@@ -1680,7 +1684,9 @@ export const SimpleWithMap_EntitiesByIdEntry: MessageFns<SimpleWithMap_EntitiesB
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap_EntitiesByIdEntry()) as SimpleWithMap_EntitiesByIdEntry;
+      const message = globalThis.Object.create(
+        createBaseSimpleWithMap_EntitiesByIdEntry(),
+      ) as SimpleWithMap_EntitiesByIdEntry;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1736,7 +1742,9 @@ export const SimpleWithMap_EntitiesByIdEntry: MessageFns<SimpleWithMap_EntitiesB
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_EntitiesByIdEntry>, I>>(
     object: I,
   ): SimpleWithMap_EntitiesByIdEntry {
-    const message = Object.create(createBaseSimpleWithMap_EntitiesByIdEntry()) as SimpleWithMap_EntitiesByIdEntry;
+    const message = globalThis.Object.create(
+      createBaseSimpleWithMap_EntitiesByIdEntry(),
+    ) as SimpleWithMap_EntitiesByIdEntry;
     message.key = object.key ?? 0;
     message.value = (object.value !== undefined && object.value !== null)
       ? Entity.fromPartial(object.value)
@@ -1769,7 +1777,9 @@ export const SimpleWithMap_NameLookupEntry: MessageFns<SimpleWithMap_NameLookupE
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap_NameLookupEntry()) as SimpleWithMap_NameLookupEntry;
+      const message = globalThis.Object.create(
+        createBaseSimpleWithMap_NameLookupEntry(),
+      ) as SimpleWithMap_NameLookupEntry;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1825,7 +1835,9 @@ export const SimpleWithMap_NameLookupEntry: MessageFns<SimpleWithMap_NameLookupE
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_NameLookupEntry>, I>>(
     object: I,
   ): SimpleWithMap_NameLookupEntry {
-    const message = Object.create(createBaseSimpleWithMap_NameLookupEntry()) as SimpleWithMap_NameLookupEntry;
+    const message = globalThis.Object.create(
+      createBaseSimpleWithMap_NameLookupEntry(),
+    ) as SimpleWithMap_NameLookupEntry;
     message.key = object.key ?? "";
     message.value = object.value ?? "";
     return message;
@@ -1856,7 +1868,9 @@ export const SimpleWithMap_IntLookupEntry: MessageFns<SimpleWithMap_IntLookupEnt
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap_IntLookupEntry()) as SimpleWithMap_IntLookupEntry;
+      const message = globalThis.Object.create(
+        createBaseSimpleWithMap_IntLookupEntry(),
+      ) as SimpleWithMap_IntLookupEntry;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -1910,7 +1924,7 @@ export const SimpleWithMap_IntLookupEntry: MessageFns<SimpleWithMap_IntLookupEnt
     return SimpleWithMap_IntLookupEntry.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_IntLookupEntry>, I>>(object: I): SimpleWithMap_IntLookupEntry {
-    const message = Object.create(createBaseSimpleWithMap_IntLookupEntry()) as SimpleWithMap_IntLookupEntry;
+    const message = globalThis.Object.create(createBaseSimpleWithMap_IntLookupEntry()) as SimpleWithMap_IntLookupEntry;
     message.key = object.key ?? 0;
     message.value = object.value ?? 0;
     return message;
@@ -1941,7 +1955,7 @@ export const SimpleWithMap_MapOfTimestampsEntry: MessageFns<SimpleWithMap_MapOfT
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(
+      const message = globalThis.Object.create(
         createBaseSimpleWithMap_MapOfTimestampsEntry(),
       ) as SimpleWithMap_MapOfTimestampsEntry;
       while (reader.pos < end) {
@@ -2001,7 +2015,9 @@ export const SimpleWithMap_MapOfTimestampsEntry: MessageFns<SimpleWithMap_MapOfT
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_MapOfTimestampsEntry>, I>>(
     object: I,
   ): SimpleWithMap_MapOfTimestampsEntry {
-    const message = Object.create(createBaseSimpleWithMap_MapOfTimestampsEntry()) as SimpleWithMap_MapOfTimestampsEntry;
+    const message = globalThis.Object.create(
+      createBaseSimpleWithMap_MapOfTimestampsEntry(),
+    ) as SimpleWithMap_MapOfTimestampsEntry;
     message.key = object.key ?? "";
     message.value = object.value ?? undefined;
     return message;
@@ -2032,7 +2048,9 @@ export const SimpleWithMap_MapOfBytesEntry: MessageFns<SimpleWithMap_MapOfBytesE
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap_MapOfBytesEntry()) as SimpleWithMap_MapOfBytesEntry;
+      const message = globalThis.Object.create(
+        createBaseSimpleWithMap_MapOfBytesEntry(),
+      ) as SimpleWithMap_MapOfBytesEntry;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2088,7 +2106,9 @@ export const SimpleWithMap_MapOfBytesEntry: MessageFns<SimpleWithMap_MapOfBytesE
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_MapOfBytesEntry>, I>>(
     object: I,
   ): SimpleWithMap_MapOfBytesEntry {
-    const message = Object.create(createBaseSimpleWithMap_MapOfBytesEntry()) as SimpleWithMap_MapOfBytesEntry;
+    const message = globalThis.Object.create(
+      createBaseSimpleWithMap_MapOfBytesEntry(),
+    ) as SimpleWithMap_MapOfBytesEntry;
     message.key = object.key ?? "";
     message.value = object.value ?? new Uint8Array(0);
     return message;
@@ -2119,7 +2139,7 @@ export const SimpleWithMap_MapOfStringValuesEntry: MessageFns<SimpleWithMap_MapO
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(
+      const message = globalThis.Object.create(
         createBaseSimpleWithMap_MapOfStringValuesEntry(),
       ) as SimpleWithMap_MapOfStringValuesEntry;
       while (reader.pos < end) {
@@ -2179,7 +2199,7 @@ export const SimpleWithMap_MapOfStringValuesEntry: MessageFns<SimpleWithMap_MapO
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_MapOfStringValuesEntry>, I>>(
     object: I,
   ): SimpleWithMap_MapOfStringValuesEntry {
-    const message = Object.create(
+    const message = globalThis.Object.create(
       createBaseSimpleWithMap_MapOfStringValuesEntry(),
     ) as SimpleWithMap_MapOfStringValuesEntry;
     message.key = object.key ?? "";
@@ -2212,7 +2232,9 @@ export const SimpleWithMap_LongLookupEntry: MessageFns<SimpleWithMap_LongLookupE
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMap_LongLookupEntry()) as SimpleWithMap_LongLookupEntry;
+      const message = globalThis.Object.create(
+        createBaseSimpleWithMap_LongLookupEntry(),
+      ) as SimpleWithMap_LongLookupEntry;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2268,7 +2290,9 @@ export const SimpleWithMap_LongLookupEntry: MessageFns<SimpleWithMap_LongLookupE
   fromPartial<I extends Exact<DeepPartial<SimpleWithMap_LongLookupEntry>, I>>(
     object: I,
   ): SimpleWithMap_LongLookupEntry {
-    const message = Object.create(createBaseSimpleWithMap_LongLookupEntry()) as SimpleWithMap_LongLookupEntry;
+    const message = globalThis.Object.create(
+      createBaseSimpleWithMap_LongLookupEntry(),
+    ) as SimpleWithMap_LongLookupEntry;
     message.key = object.key ?? 0;
     message.value = object.value ?? 0;
     return message;
@@ -2296,7 +2320,7 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithSnakeCaseMap()) as SimpleWithSnakeCaseMap;
+      const message = globalThis.Object.create(createBaseSimpleWithSnakeCaseMap()) as SimpleWithSnakeCaseMap;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2373,7 +2397,7 @@ export const SimpleWithSnakeCaseMap: MessageFns<SimpleWithSnakeCaseMap> = {
     return SimpleWithSnakeCaseMap.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleWithSnakeCaseMap>, I>>(object: I): SimpleWithSnakeCaseMap {
-    const message = Object.create(createBaseSimpleWithSnakeCaseMap()) as SimpleWithSnakeCaseMap;
+    const message = globalThis.Object.create(createBaseSimpleWithSnakeCaseMap()) as SimpleWithSnakeCaseMap;
     message.entitiesById = (globalThis.Object.entries(object.entitiesById ?? {}) as [string, Entity][]).reduce(
       (acc: { [key: number]: Entity }, [key, value]: [string, Entity]) => {
         if (value !== undefined) {
@@ -2411,7 +2435,7 @@ export const SimpleWithSnakeCaseMap_EntitiesByIdEntry: MessageFns<SimpleWithSnak
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(
+      const message = globalThis.Object.create(
         createBaseSimpleWithSnakeCaseMap_EntitiesByIdEntry(),
       ) as SimpleWithSnakeCaseMap_EntitiesByIdEntry;
       while (reader.pos < end) {
@@ -2471,7 +2495,7 @@ export const SimpleWithSnakeCaseMap_EntitiesByIdEntry: MessageFns<SimpleWithSnak
   fromPartial<I extends Exact<DeepPartial<SimpleWithSnakeCaseMap_EntitiesByIdEntry>, I>>(
     object: I,
   ): SimpleWithSnakeCaseMap_EntitiesByIdEntry {
-    const message = Object.create(
+    const message = globalThis.Object.create(
       createBaseSimpleWithSnakeCaseMap_EntitiesByIdEntry(),
     ) as SimpleWithSnakeCaseMap_EntitiesByIdEntry;
     message.key = object.key ?? 0;
@@ -2503,7 +2527,7 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleWithMapOfEnums()) as SimpleWithMapOfEnums;
+      const message = globalThis.Object.create(createBaseSimpleWithMapOfEnums()) as SimpleWithMapOfEnums;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2580,7 +2604,7 @@ export const SimpleWithMapOfEnums: MessageFns<SimpleWithMapOfEnums> = {
     return SimpleWithMapOfEnums.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleWithMapOfEnums>, I>>(object: I): SimpleWithMapOfEnums {
-    const message = Object.create(createBaseSimpleWithMapOfEnums()) as SimpleWithMapOfEnums;
+    const message = globalThis.Object.create(createBaseSimpleWithMapOfEnums()) as SimpleWithMapOfEnums;
     message.enumsById = (globalThis.Object.entries(object.enumsById ?? {}) as [string, StateEnum][]).reduce(
       (acc: { [key: number]: StateEnum }, [key, value]: [string, StateEnum]) => {
         if (value !== undefined) {
@@ -2618,7 +2642,7 @@ export const SimpleWithMapOfEnums_EnumsByIdEntry: MessageFns<SimpleWithMapOfEnum
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(
+      const message = globalThis.Object.create(
         createBaseSimpleWithMapOfEnums_EnumsByIdEntry(),
       ) as SimpleWithMapOfEnums_EnumsByIdEntry;
       while (reader.pos < end) {
@@ -2678,7 +2702,7 @@ export const SimpleWithMapOfEnums_EnumsByIdEntry: MessageFns<SimpleWithMapOfEnum
   fromPartial<I extends Exact<DeepPartial<SimpleWithMapOfEnums_EnumsByIdEntry>, I>>(
     object: I,
   ): SimpleWithMapOfEnums_EnumsByIdEntry {
-    const message = Object.create(
+    const message = globalThis.Object.create(
       createBaseSimpleWithMapOfEnums_EnumsByIdEntry(),
     ) as SimpleWithMapOfEnums_EnumsByIdEntry;
     message.key = object.key ?? 0;
@@ -2708,7 +2732,7 @@ export const PingRequest: MessageFns<PingRequest> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBasePingRequest()) as PingRequest;
+      const message = globalThis.Object.create(createBasePingRequest()) as PingRequest;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2748,7 +2772,7 @@ export const PingRequest: MessageFns<PingRequest> = {
     return PingRequest.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<PingRequest>, I>>(object: I): PingRequest {
-    const message = Object.create(createBasePingRequest()) as PingRequest;
+    const message = globalThis.Object.create(createBasePingRequest()) as PingRequest;
     message.input = object.input ?? "";
     return message;
   },
@@ -2775,7 +2799,7 @@ export const PingResponse: MessageFns<PingResponse> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBasePingResponse()) as PingResponse;
+      const message = globalThis.Object.create(createBasePingResponse()) as PingResponse;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -2815,7 +2839,7 @@ export const PingResponse: MessageFns<PingResponse> = {
     return PingResponse.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<PingResponse>, I>>(object: I): PingResponse {
-    const message = Object.create(createBasePingResponse()) as PingResponse;
+    const message = globalThis.Object.create(createBasePingResponse()) as PingResponse;
     message.output = object.output ?? "";
     return message;
   },
@@ -2888,7 +2912,7 @@ export const Numbers: MessageFns<Numbers> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseNumbers()) as Numbers;
+      const message = globalThis.Object.create(createBaseNumbers()) as Numbers;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -3062,7 +3086,7 @@ export const Numbers: MessageFns<Numbers> = {
     return Numbers.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Numbers>, I>>(object: I): Numbers {
-    const message = Object.create(createBaseNumbers()) as Numbers;
+    const message = globalThis.Object.create(createBaseNumbers()) as Numbers;
     message.double = object.double ?? 0;
     message.float = object.float ?? 0;
     message.int32 = object.int32 ?? 0;
@@ -3126,7 +3150,7 @@ export const SimpleButOptional: MessageFns<SimpleButOptional> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseSimpleButOptional()) as SimpleButOptional;
+      const message = globalThis.Object.create(createBaseSimpleButOptional()) as SimpleButOptional;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -3244,7 +3268,7 @@ export const SimpleButOptional: MessageFns<SimpleButOptional> = {
     return SimpleButOptional.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<SimpleButOptional>, I>>(object: I): SimpleButOptional {
-    const message = Object.create(createBaseSimpleButOptional()) as SimpleButOptional;
+    const message = globalThis.Object.create(createBaseSimpleButOptional()) as SimpleButOptional;
     message.name = object.name ?? undefined;
     message.age = object.age ?? undefined;
     message.createdAt = object.createdAt ?? undefined;
@@ -3278,7 +3302,7 @@ export const Empty: MessageFns<Empty> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseEmpty()) as Empty;
+      const message = globalThis.Object.create(createBaseEmpty()) as Empty;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -3307,7 +3331,7 @@ export const Empty: MessageFns<Empty> = {
     return Empty.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Empty>, I>>(_: I): Empty {
-    const message = Object.create(createBaseEmpty()) as Empty;
+    const message = globalThis.Object.create(createBaseEmpty()) as Empty;
     return message;
   },
 };

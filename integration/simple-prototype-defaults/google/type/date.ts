@@ -66,7 +66,7 @@ export const DateMessage: MessageFns<DateMessage> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseDateMessage()) as DateMessage;
+      const message = globalThis.Object.create(createBaseDateMessage()) as DateMessage;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -132,7 +132,7 @@ export const DateMessage: MessageFns<DateMessage> = {
     return DateMessage.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<DateMessage>, I>>(object: I): DateMessage {
-    const message = Object.create(createBaseDateMessage()) as DateMessage;
+    const message = globalThis.Object.create(createBaseDateMessage()) as DateMessage;
     message.year = object.year ?? 0;
     message.month = object.month ?? 0;
     message.day = object.day ?? 0;

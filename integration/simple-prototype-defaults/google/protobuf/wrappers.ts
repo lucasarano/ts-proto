@@ -119,7 +119,7 @@ export const DoubleValue: MessageFns<DoubleValue> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseDoubleValue()) as DoubleValue;
+      const message = globalThis.Object.create(createBaseDoubleValue()) as DoubleValue;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -159,7 +159,7 @@ export const DoubleValue: MessageFns<DoubleValue> = {
     return DoubleValue.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<DoubleValue>, I>>(object: I): DoubleValue {
-    const message = Object.create(createBaseDoubleValue()) as DoubleValue;
+    const message = globalThis.Object.create(createBaseDoubleValue()) as DoubleValue;
     message.value = object.value ?? 0;
     return message;
   },
@@ -186,7 +186,7 @@ export const FloatValue: MessageFns<FloatValue> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseFloatValue()) as FloatValue;
+      const message = globalThis.Object.create(createBaseFloatValue()) as FloatValue;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -226,7 +226,7 @@ export const FloatValue: MessageFns<FloatValue> = {
     return FloatValue.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<FloatValue>, I>>(object: I): FloatValue {
-    const message = Object.create(createBaseFloatValue()) as FloatValue;
+    const message = globalThis.Object.create(createBaseFloatValue()) as FloatValue;
     message.value = object.value ?? 0;
     return message;
   },
@@ -253,7 +253,7 @@ export const Int64Value: MessageFns<Int64Value> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseInt64Value()) as Int64Value;
+      const message = globalThis.Object.create(createBaseInt64Value()) as Int64Value;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -293,7 +293,7 @@ export const Int64Value: MessageFns<Int64Value> = {
     return Int64Value.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Int64Value>, I>>(object: I): Int64Value {
-    const message = Object.create(createBaseInt64Value()) as Int64Value;
+    const message = globalThis.Object.create(createBaseInt64Value()) as Int64Value;
     message.value = object.value ?? 0;
     return message;
   },
@@ -320,7 +320,7 @@ export const UInt64Value: MessageFns<UInt64Value> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseUInt64Value()) as UInt64Value;
+      const message = globalThis.Object.create(createBaseUInt64Value()) as UInt64Value;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -360,7 +360,7 @@ export const UInt64Value: MessageFns<UInt64Value> = {
     return UInt64Value.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<UInt64Value>, I>>(object: I): UInt64Value {
-    const message = Object.create(createBaseUInt64Value()) as UInt64Value;
+    const message = globalThis.Object.create(createBaseUInt64Value()) as UInt64Value;
     message.value = object.value ?? 0;
     return message;
   },
@@ -387,7 +387,7 @@ export const Int32Value: MessageFns<Int32Value> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseInt32Value()) as Int32Value;
+      const message = globalThis.Object.create(createBaseInt32Value()) as Int32Value;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -427,7 +427,7 @@ export const Int32Value: MessageFns<Int32Value> = {
     return Int32Value.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<Int32Value>, I>>(object: I): Int32Value {
-    const message = Object.create(createBaseInt32Value()) as Int32Value;
+    const message = globalThis.Object.create(createBaseInt32Value()) as Int32Value;
     message.value = object.value ?? 0;
     return message;
   },
@@ -454,7 +454,7 @@ export const UInt32Value: MessageFns<UInt32Value> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseUInt32Value()) as UInt32Value;
+      const message = globalThis.Object.create(createBaseUInt32Value()) as UInt32Value;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -494,7 +494,7 @@ export const UInt32Value: MessageFns<UInt32Value> = {
     return UInt32Value.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<UInt32Value>, I>>(object: I): UInt32Value {
-    const message = Object.create(createBaseUInt32Value()) as UInt32Value;
+    const message = globalThis.Object.create(createBaseUInt32Value()) as UInt32Value;
     message.value = object.value ?? 0;
     return message;
   },
@@ -521,7 +521,7 @@ export const BoolValue: MessageFns<BoolValue> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseBoolValue()) as BoolValue;
+      const message = globalThis.Object.create(createBaseBoolValue()) as BoolValue;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -561,7 +561,7 @@ export const BoolValue: MessageFns<BoolValue> = {
     return BoolValue.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<BoolValue>, I>>(object: I): BoolValue {
-    const message = Object.create(createBaseBoolValue()) as BoolValue;
+    const message = globalThis.Object.create(createBaseBoolValue()) as BoolValue;
     message.value = object.value ?? false;
     return message;
   },
@@ -588,7 +588,7 @@ export const StringValue: MessageFns<StringValue> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseStringValue()) as StringValue;
+      const message = globalThis.Object.create(createBaseStringValue()) as StringValue;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -628,7 +628,7 @@ export const StringValue: MessageFns<StringValue> = {
     return StringValue.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<StringValue>, I>>(object: I): StringValue {
-    const message = Object.create(createBaseStringValue()) as StringValue;
+    const message = globalThis.Object.create(createBaseStringValue()) as StringValue;
     message.value = object.value ?? "";
     return message;
   },
@@ -655,7 +655,7 @@ export const BytesValue: MessageFns<BytesValue> = {
     (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
     try {
       const end = length === undefined ? reader.len : reader.pos + length;
-      const message = Object.create(createBaseBytesValue()) as BytesValue;
+      const message = globalThis.Object.create(createBaseBytesValue()) as BytesValue;
       while (reader.pos < end) {
         const tag = reader.uint32();
         switch (tag >>> 3) {
@@ -695,7 +695,7 @@ export const BytesValue: MessageFns<BytesValue> = {
     return BytesValue.fromPartial(base ?? ({} as any));
   },
   fromPartial<I extends Exact<DeepPartial<BytesValue>, I>>(object: I): BytesValue {
-    const message = Object.create(createBaseBytesValue()) as BytesValue;
+    const message = globalThis.Object.create(createBaseBytesValue()) as BytesValue;
     message.value = object.value ?? new Uint8Array(0);
     return message;
   },

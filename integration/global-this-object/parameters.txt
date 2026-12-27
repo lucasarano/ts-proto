@@ -1,0 +1,1 @@
+nestJs=true,outputServices=grpc-js,outputPartialMethods=true,usePrototypeForDefaults=true

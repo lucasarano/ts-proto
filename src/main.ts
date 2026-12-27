@@ -1722,7 +1722,7 @@ function generateDecode(ctx: Context, fullName: string, messageDesc: DescriptorP
 
   let createBase = code`createBase${fullName}()`;
   if (options.usePrototypeForDefaults) {
-    createBase = code`Object.create(${createBase}) as ${fullName}`;
+    createBase = code`${ctx.utils.globalThis}.Object.create(${createBase}) as ${fullName}`;
   }
 
   const BinaryReader = imp("BinaryReader@@bufbuild/protobuf/wire");
@@ -3394,7 +3394,7 @@ function generateFromPartial(ctx: Context, fullName: string, messageDesc: Descri
 
   let createBase = code`createBase${fullName}()`;
   if (options.usePrototypeForDefaults) {
-    createBase = code`Object.create(${createBase}) as ${fullName}`;
+    createBase = code`${utils.globalThis}.Object.create(${createBase}) as ${fullName}`;
   }
 
   chunks.push(code`const message = ${createBase}${maybeAsAny(options)};`);
