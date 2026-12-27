@@ -658,6 +658,7 @@ export function wrapperTypeName(typeName: string): string | undefined {
     case ".google.protobuf.Timestamp":
     case ".google.protobuf.Struct":
     case ".google.protobuf.Value":
+    case ".google.protobuf.FieldMask":
       return typeName.split(".")[3];
     default:
       return undefined;

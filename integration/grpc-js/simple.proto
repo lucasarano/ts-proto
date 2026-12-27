@@ -4,6 +4,7 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
 import "google/protobuf/struct.proto";
+import "google/protobuf/field_mask.proto";
 
 package simple;
 
@@ -29,6 +30,7 @@ service Test {
     rpc Struct(google.protobuf.Struct) returns (google.protobuf.Struct);
     rpc Value(google.protobuf.Value) returns (google.protobuf.Value);
     rpc ListValue(google.protobuf.ListValue) returns (google.protobuf.ListValue);
+    rpc FieldMask(google.protobuf.FieldMask) returns (google.protobuf.FieldMask);
 
     // Server Streaming
     rpc ServerStreaming (TestMessage) returns (stream TestMessage) {}

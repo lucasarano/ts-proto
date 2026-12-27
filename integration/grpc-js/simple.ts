@@ -22,6 +22,7 @@ import {
   type UntypedServiceImplementation,
 } from "@grpc/grpc-js";
 import { Empty } from "./google/protobuf/empty";
+import { FieldMask } from "./google/protobuf/field_mask";
 import { ListValue, Struct, Value } from "./google/protobuf/struct";
 import { Timestamp } from "./google/protobuf/timestamp";
 import {
@@ -271,6 +272,17 @@ export const TestService = {
       Buffer.from(ListValue.encode({ values: value ?? [] }).finish()),
     responseDeserialize: (value: Buffer): Array<any> | undefined => ListValue.unwrap(ListValue.decode(value)),
   },
+  fieldMask: {
+    path: "/simple.Test/FieldMask" as const,
+    requestStream: false as const,
+    responseStream: false as const,
+    requestSerialize: (value: string[] | undefined): Buffer =>
+      Buffer.from(FieldMask.encode(FieldMask.wrap(value ?? [])).finish()),
+    requestDeserialize: (value: Buffer): string[] | undefined => FieldMask.unwrap(FieldMask.decode(value)),
+    responseSerialize: (value: string[] | undefined): Buffer =>
+      Buffer.from(FieldMask.encode(FieldMask.wrap(value ?? [])).finish()),
+    responseDeserialize: (value: Buffer): string[] | undefined => FieldMask.unwrap(FieldMask.decode(value)),
+  },
   /** Server Streaming */
   serverStreaming: {
     path: "/simple.Test/ServerStreaming" as const,
@@ -367,6 +379,7 @@ export interface TestServer extends UntypedServiceImplementation {
   struct: handleUnaryCall<{ [key: string]: any } | undefined, { [key: string]: any } | undefined>;
   value: handleUnaryCall<any | undefined, any | undefined>;
   listValue: handleUnaryCall<Array<any> | undefined, Array<any> | undefined>;
+  fieldMask: handleUnaryCall<string[] | undefined, string[] | undefined>;
   /** Server Streaming */
   serverStreaming: handleServerStreamingCall<TestMessage, TestMessage>;
   serverStreamingStringValue: handleServerStreamingCall<string | undefined, string | undefined>;
@@ -591,6 +604,21 @@ export interface TestClient extends Client {
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Array<any> | undefined) => void,
+  ): ClientUnaryCall;
+  fieldMask(
+    request: string[] | undefined,
+    callback: (error: ServiceError | null, response: string[] | undefined) => void,
+  ): ClientUnaryCall;
+  fieldMask(
+    request: string[] | undefined,
+    metadata: Metadata,
+    callback: (error: ServiceError | null, response: string[] | undefined) => void,
+  ): ClientUnaryCall;
+  fieldMask(
+    request: string[] | undefined,
+    metadata: Metadata,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: string[] | undefined) => void,
   ): ClientUnaryCall;
   /** Server Streaming */
   serverStreaming(request: TestMessage, options?: Partial<CallOptions>): ClientReadableStream<TestMessage>;

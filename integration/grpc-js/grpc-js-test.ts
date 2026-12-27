@@ -9,11 +9,23 @@ import {
   sendUnaryData,
   ServiceError,
 } from "@grpc/grpc-js";
+import { FieldMask } from "./google/protobuf/field_mask";
 import { TestClient, TestServer, TestService } from "./simple";
 
 describe("grpc-js-test", () => {
   it("compiles", () => {
     expect(TestService).not.toBeUndefined();
+  });
+
+  it("sends a FieldMask as its paths", () => {
+    const { fieldMask } = TestService;
+    const paths = ["user.display_name", "photo"];
+    const bytes = fieldMask.requestSerialize(paths);
+    expect(FieldMask.decode(bytes)).toEqual({ paths });
+    expect(fieldMask.requestDeserialize(bytes)).toEqual(paths);
+    expect(fieldMask.responseDeserialize(fieldMask.responseSerialize(paths))).toEqual(paths);
+    expect(fieldMask.requestSerialize(undefined)).toHaveLength(0);
+    expect(fieldMask.requestDeserialize(Buffer.alloc(0))).toEqual([]);
   });
 
   // For some reason this is flakey on CI
@@ -85,6 +97,9 @@ describe("grpc-js-test", () => {
         call: ServerUnaryCall<Array<any> | undefined, Array<any> | undefined>,
         callback: sendUnaryData<Array<any> | undefined>
       ) {
+        callback(null, call.request);
+      },
+      fieldMask(call, callback) {
         callback(null, call.request);
       },
       serverStreaming(call) {

@@ -32,6 +32,10 @@ export function generateEncoder(ctx: Context, typeName: string): Code {
     return code`${encode}({values: value ?? []}).finish()`;
   }
 
+  if (name == "FieldMask") {
+    return code`${encode}(${getMessageMethod(ctx, typeName, "wrap")}(value ?? [])).finish()`;
+  }
+
   switch (name) {
     case "StringValue":
       return code`${encode}({value: value ?? ""}).finish()`;
@@ -79,7 +83,7 @@ export function generateDecoder(ctx: Context, typeName: string): Code {
     return decoder;
   }
 
-  if (name == "Struct" || name == "ListValue" || name == "Value") {
+  if (name == "Struct" || name == "ListValue" || name == "Value" || name == "FieldMask") {
     return code`${getMessageMethod(ctx, typeName, "unwrap")}(${decoder})`;
   }
 
