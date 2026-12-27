@@ -118,6 +118,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unary(
     request: TestMessage,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: TestMessage) => void,
+  ): ClientUnaryCall;
+  unary(
+    request: TestMessage,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: TestMessage) => void,

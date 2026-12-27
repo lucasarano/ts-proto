@@ -212,6 +212,11 @@ function generateClientStub(ctx: Context, sourceInfo: SourceInfo, serviceDesc: S
           ): ${ClientUnaryCall};
           ${methodDesc.formattedName}(
             request: ${inputType},
+            options: Partial<${CallOptions}>,
+            callback: ${responseCallback},
+          ): ${ClientUnaryCall};
+          ${methodDesc.formattedName}(
+            request: ${inputType},
             metadata: ${Metadata},
             options: Partial<${CallOptions}>,
             callback: ${responseCallback},

@@ -75,6 +75,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   int64(
     request: string | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: string | undefined) => void,
+  ): ClientUnaryCall;
+  int64(
+    request: string | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: string | undefined) => void,
@@ -86,6 +91,11 @@ export interface TestClient extends Client {
   uint64(
     request: string | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: string | undefined) => void,
+  ): ClientUnaryCall;
+  uint64(
+    request: string | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: string | undefined) => void,
   ): ClientUnaryCall;
   uint64(
@@ -101,6 +111,11 @@ export interface TestClient extends Client {
   bytes(
     request: Uint8Array | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: Uint8Array | undefined) => void,
+  ): ClientUnaryCall;
+  bytes(
+    request: Uint8Array | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Uint8Array | undefined) => void,
   ): ClientUnaryCall;
   bytes(

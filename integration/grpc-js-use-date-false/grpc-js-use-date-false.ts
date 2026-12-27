@@ -130,6 +130,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   simpleNow(
     request: Timestamp,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: Timestamp) => void,
+  ): ClientUnaryCall;
+  simpleNow(
+    request: Timestamp,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Timestamp) => void,
@@ -141,6 +146,11 @@ export interface TestClient extends Client {
   wrappedNow(
     request: TimestampMessage,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: TimestampMessage) => void,
+  ): ClientUnaryCall;
+  wrappedNow(
+    request: TimestampMessage,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: TimestampMessage) => void,
   ): ClientUnaryCall;
   wrappedNow(

@@ -8,12 +8,26 @@ import {
   ServerUnaryCall,
   sendUnaryData,
   ServiceError,
+  status,
 } from "@grpc/grpc-js";
 import { TestClient, TestServer, TestService } from "./simple";
 
 describe("grpc-js-test", () => {
   it("compiles", () => {
     expect(TestService).not.toBeUndefined();
+  });
+
+  it("passes call options without metadata to unary methods", async () => {
+    const client = new TestClient("localhost:0", ChannelCredentials.createInsecure());
+    try {
+      // A deadline in the past fails the call before it is sent, so no server is needed.
+      const error = await new Promise<ServiceError | null>((resolve) => {
+        client.unaryStringValue("foobar", { deadline: new Date(0) }, (error) => resolve(error));
+      });
+      expect(error?.code).toEqual(status.DEADLINE_EXCEEDED);
+    } finally {
+      client.close();
+    }
   });
 
   // For some reason this is flakey on CI

@@ -396,6 +396,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unary(
     request: Empty,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: Empty) => void,
+  ): ClientUnaryCall;
+  unary(
+    request: Empty,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Empty) => void,
@@ -411,6 +416,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unaryStringValue(
     request: string | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: string | undefined) => void,
+  ): ClientUnaryCall;
+  unaryStringValue(
+    request: string | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: string | undefined) => void,
@@ -426,6 +436,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unaryInt64Value(
     request: number | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryInt64Value(
+    request: number | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
@@ -441,6 +456,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unaryUint64Value(
     request: number | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryUint64Value(
+    request: number | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
@@ -452,6 +472,11 @@ export interface TestClient extends Client {
   unaryInt32Value(
     request: number | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryInt32Value(
+    request: number | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
   ): ClientUnaryCall;
   unaryInt32Value(
@@ -467,6 +492,11 @@ export interface TestClient extends Client {
   unaryUInt32Value(
     request: number | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryUInt32Value(
+    request: number | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
   ): ClientUnaryCall;
   unaryUInt32Value(
@@ -482,6 +512,11 @@ export interface TestClient extends Client {
   unaryBytesValue(
     request: Uint8Array | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: Uint8Array | undefined) => void,
+  ): ClientUnaryCall;
+  unaryBytesValue(
+    request: Uint8Array | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Uint8Array | undefined) => void,
   ): ClientUnaryCall;
   unaryBytesValue(
@@ -497,6 +532,11 @@ export interface TestClient extends Client {
   unaryFloatValue(
     request: number | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryFloatValue(
+    request: number | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
   ): ClientUnaryCall;
   unaryFloatValue(
@@ -512,6 +552,11 @@ export interface TestClient extends Client {
   unaryDoubleValue(
     request: number | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: number | undefined) => void,
+  ): ClientUnaryCall;
+  unaryDoubleValue(
+    request: number | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: number | undefined) => void,
   ): ClientUnaryCall;
   unaryDoubleValue(
@@ -527,6 +572,11 @@ export interface TestClient extends Client {
   unaryBoolValue(
     request: boolean | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: boolean | undefined) => void,
+  ): ClientUnaryCall;
+  unaryBoolValue(
+    request: boolean | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: boolean | undefined) => void,
   ): ClientUnaryCall;
   unaryBoolValue(
@@ -543,6 +593,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   unaryTimestamp(
     request: Date,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: Date) => void,
+  ): ClientUnaryCall;
+  unaryTimestamp(
+    request: Date,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Date) => void,
@@ -558,6 +613,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   struct(
     request: { [key: string]: any } | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: { [key: string]: any } | undefined) => void,
+  ): ClientUnaryCall;
+  struct(
+    request: { [key: string]: any } | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: { [key: string]: any } | undefined) => void,
@@ -573,6 +633,11 @@ export interface TestClient extends Client {
   ): ClientUnaryCall;
   value(
     request: any | undefined,
+    options: Partial<CallOptions>,
+    callback: (error: ServiceError | null, response: any | undefined) => void,
+  ): ClientUnaryCall;
+  value(
+    request: any | undefined,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: any | undefined) => void,
@@ -584,6 +649,11 @@ export interface TestClient extends Client {
   listValue(
     request: Array<any> | undefined,
     metadata: Metadata,
+    callback: (error: ServiceError | null, response: Array<any> | undefined) => void,
+  ): ClientUnaryCall;
+  listValue(
+    request: Array<any> | undefined,
+    options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Array<any> | undefined) => void,
   ): ClientUnaryCall;
   listValue(
