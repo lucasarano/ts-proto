@@ -1,5 +1,5 @@
 import { grpc } from "@improbable-eng/grpc-web";
-import { DashStateClientImpl, DashUserSettingsState, GrpcWebImpl } from "./example";
+import { DashStateClientImpl, DashStateUserSettingsDesc, DashUserSettingsState, GrpcWebImpl } from "./example";
 
 type UnaryProps = Parameters<typeof grpc.unary>[1];
 
@@ -18,7 +18,9 @@ function endOk(props: UnaryProps) {
     status: grpc.Code.OK,
     statusMessage: "",
     headers: new grpc.Metadata(),
-    message: DashUserSettingsState.fromPartial({}) as any,
+    message: DashStateUserSettingsDesc.responseType.deserializeBinary(
+      DashUserSettingsState.encode(DashUserSettingsState.fromPartial({})).finish(),
+    ),
     trailers: new grpc.Metadata(),
   });
 }

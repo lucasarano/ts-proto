@@ -13,7 +13,11 @@ function mockInvoke() {
   return { calls, close };
 }
 
-const message = (email: string) => DashUserSettingsState.fromPartial({ email });
+// grpc-web hands over what the method's `responseType.deserializeBinary` returns
+const message = (email: string) =>
+  DashStateActiveUserSettingsStreamDesc.responseType.deserializeBinary(
+    DashUserSettingsState.encode(DashUserSettingsState.fromPartial({ email })).finish(),
+  );
 
 describe("grpc-web-async-iterable", () => {
   afterEach(() => jest.restoreAllMocks());
@@ -29,7 +33,7 @@ describe("grpc-web-async-iterable", () => {
     calls[0].onMessage!(message("b@example.com") as any);
     calls[0].onEnd!(grpc.Code.OK, "", new grpc.Metadata());
 
-    expect((await first).value.email).toEqual("a@example.com");
+    expect((await first).value).toEqual(DashUserSettingsState.fromPartial({ email: "a@example.com" }));
     expect((await iterator.next()).value.email).toEqual("b@example.com");
     expect((await iterator.next()).done).toBe(true);
     expect(close).toHaveBeenCalled();

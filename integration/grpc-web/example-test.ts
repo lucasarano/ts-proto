@@ -1,8 +1,37 @@
-import { DashStateClientImpl, GrpcWebError, GrpcWebImpl } from './example';
+import {
+  DashStateActiveUserSettingsStreamDesc,
+  DashStateClientImpl,
+  DashUserSettingsState,
+  GrpcWebError,
+  GrpcWebImpl,
+} from './example';
 import { EMPTY } from 'rxjs';
+import { grpc } from '@improbable-eng/grpc-web';
 import { NodeHttpTransport } from '@improbable-eng/grpc-web-node-http-transport';
 
+type InvokeProps = Parameters<typeof grpc.invoke>[1];
+
 describe('grpc-web', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('emits each streamed message as the decoded message', () => {
+    const calls: InvokeProps[] = [];
+    jest.spyOn(grpc, 'invoke').mockImplementation((_desc, props) => {
+      calls.push(props as InvokeProps);
+      return { close: jest.fn() };
+    });
+    const client = new DashStateClientImpl(new GrpcWebImpl('http://localhost', {}));
+    const next = jest.fn();
+    client.ActiveUserSettingsStream({}).subscribe({ next });
+
+    // grpc-web hands over what the method's `responseType.deserializeBinary` returns
+    const message = DashUserSettingsState.fromPartial({ email: 'a@example.com' });
+    const bytes = DashUserSettingsState.encode(message).finish();
+    calls[0].onMessage!(DashStateActiveUserSettingsStreamDesc.responseType.deserializeBinary(bytes));
+
+    expect(next).toHaveBeenCalledWith(message);
+  });
+
   it('at least compiles', () => {
     // TODO move the hand-run `client-ts` integration into here, but for now
     // at least check that things compile

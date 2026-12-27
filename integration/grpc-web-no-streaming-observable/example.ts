@@ -517,7 +517,7 @@ export class GrpcWebImpl {
             const err = new GrpcWebError(next.statusMessage, next.status, next.trailers);
             observer.error(err);
           } else {
-            observer.next(next.message as any);
+            observer.next(next.message?.toObject());
             observer.complete();
           }
         },

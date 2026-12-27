@@ -1,5 +1,11 @@
 import { grpc } from "@improbable-eng/grpc-web";
-import { DashStateClientImpl, DashUserSettingsState, GrpcWebError, GrpcWebImpl } from "./example";
+import {
+  DashStateClientImpl,
+  DashStateUserSettingsDesc,
+  DashUserSettingsState,
+  GrpcWebError,
+  GrpcWebImpl,
+} from "./example";
 
 type UnaryProps = Parameters<typeof grpc.unary>[1];
 
@@ -18,7 +24,10 @@ function end(props: UnaryProps, status: grpc.Code, message: DashUserSettingsStat
     status,
     statusMessage: status === grpc.Code.OK ? "" : "failed",
     headers: new grpc.Metadata(),
-    message: message as any,
+    // grpc-web hands over what the method's `responseType.deserializeBinary` returns
+    message: message
+      ? DashStateUserSettingsDesc.responseType.deserializeBinary(DashUserSettingsState.encode(message).finish())
+      : null,
     trailers: new grpc.Metadata(),
   });
 }

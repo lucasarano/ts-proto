@@ -322,7 +322,7 @@ function createObservableUnaryMethod(ctx: Context): Code {
               const err = new ${ctx.utils.GrpcWebError}(next.statusMessage, next.status, next.trailers);
               observer.error(err);
             } else {
-              observer.next(next.message as any);
+              observer.next(next.message?.toObject());
               observer.complete();
             }
           },
@@ -370,7 +370,7 @@ function createInvokeMethod(ctx: Context) {
             ...(transport !== undefined ? {transport} : {}),
             metadata: maybeCombinedMetadata ?? {},
             debug: this.options.debug ?? false,
-            onMessage: (next) => observer.next(next),
+            onMessage: (next) => observer.next(next.toObject()),
             onEnd: (code: ${grpc}.Code, message: string, trailers: ${grpc}.Metadata) => {
               if (code === 0) {
                 observer.complete();
@@ -479,7 +479,7 @@ function createAsyncIterableInvokeMethod(ctx: Context) {
             metadata: maybeCombinedMetadata ?? {},
             debug,
             onMessage: (next) => {
-              queue.push(next);
+              queue.push(next.toObject());
               notify();
             },
             onEnd: (code: ${grpc}.Code, message: string, trailers: ${grpc}.Metadata) => {

@@ -1477,7 +1477,7 @@ export class GrpcWebImpl {
           metadata: maybeCombinedMetadata ?? {},
           debug,
           onMessage: (next) => {
-            queue.push(next);
+            queue.push(next.toObject());
             notify();
           },
           onEnd: (code: grpc.Code, message: string, trailers: grpc.Metadata) => {

@@ -1156,7 +1156,7 @@ export class GrpcWebImpl {
           ...(transport !== undefined ? { transport } : {}),
           metadata: maybeCombinedMetadata ?? {},
           debug: this.options.debug ?? false,
-          onMessage: (next) => observer.next(next),
+          onMessage: (next) => observer.next(next.toObject()),
           onEnd: (code: grpc.Code, message: string, trailers: grpc.Metadata) => {
             if (code === 0) {
               observer.complete();
