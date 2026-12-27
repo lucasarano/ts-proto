@@ -70,21 +70,21 @@ export function generateSchema(ctx: Context, fileDesc: FileDescriptorProto, sour
 
   const references: Code[] = [];
 
-  function addReference(localName: string, symbol: string): void {
-    references.push(code`'.${maybePrefixPackage(fileDesc, localName.replace(/_/g, "."))}': ${symbol}`);
+  function addReference(protoName: string, symbol: string): void {
+    references.push(code`'.${maybePrefixPackage(fileDesc, protoName)}': ${symbol}`);
   }
 
   visit(
     fileDesc,
     sourceInfo,
-    (fullName) => {
+    (fullName, _message, _sInfo, fullProtoTypeName) => {
       if (options.outputEncodeMethods && !options.outputStandaloneFunctions) {
-        addReference(fullName, fullName);
+        addReference(fullProtoTypeName, fullName);
       }
     },
     options,
-    (fullName) => {
-      addReference(fullName, fullName);
+    (fullName, _enumDesc, _sInfo, fullProtoTypeName) => {
+      addReference(fullProtoTypeName, fullName);
     },
   );
 

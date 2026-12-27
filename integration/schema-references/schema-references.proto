@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package refs;
+
+message Foo_Bar {
+  int32 id = 1;
+}
+
+message Date {
+  int32 year = 1;
+}
+
+message Outer {
+  message Inner {
+    int32 id = 1;
+  }
+
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+  }
+}
+
+enum Top_Kind {
+  TOP_KIND_UNSPECIFIED = 0;
+}
+
+service Lookup_Service {
+  rpc Get(Foo_Bar) returns (Date);
+}

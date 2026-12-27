@@ -183,7 +183,7 @@ describe("simple", () => {
               "weakDependency": [],
             },
             "references": {
-              ".google.type.DateMessage": {
+              ".google.type.Date": {
                 "decode": [Function],
                 "encode": [Function],
               },

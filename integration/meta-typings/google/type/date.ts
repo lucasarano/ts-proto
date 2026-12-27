@@ -248,7 +248,7 @@ export const protoMetadata: ProtoMetadata = {
     "syntax": "proto3",
     "edition": 0,
   },
-  references: { ".google.type.DateMessage": DateMessage },
+  references: { ".google.type.Date": DateMessage },
   dependencies: [],
 };
 
