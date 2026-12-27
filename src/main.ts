@@ -10,6 +10,7 @@ import {
 } from "ts-proto-descriptors";
 import { camelToSnake, capitalize, maybeSnakeToCamel, snakeToCamel } from "./case";
 import { Context } from "./context";
+import { zeroValue } from "./encode";
 import { generateEnum } from "./enums";
 import { generateDecodeTransform, generateEncodeTransform } from "./generate-async-iterable";
 import { generateGenericServiceDefinition } from "./generate-generic-service-definition";
@@ -1670,6 +1671,10 @@ function getDecodeReadSnippet(ctx: Context, field: FieldDescriptorProto) {
     const unwrap = (decodedValue: any): Code => {
       if (isListValueType(field) || isStructType(field) || isAnyValueType(field) || isFieldMaskType(field)) {
         return code`${getMessageMethod(ctx, field.typeName, "unwrap")}(${decodedValue})`;
+      }
+      if (options.noDefaultsForOptionals) {
+        // A wrapper that was sent is set, even if its `value` was left out for being zero
+        return code`${decodedValue}.value ?? ${zeroValue(ctx, field.typeName)}`;
       }
       return code`${decodedValue}.value`;
     };

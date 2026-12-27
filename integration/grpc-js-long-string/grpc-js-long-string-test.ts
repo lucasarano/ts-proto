@@ -22,4 +22,12 @@ describe("grpc-js-long-string", () => {
     expect(uint64.requestDeserialize(uint64.requestSerialize(undefined))).toEqual("0");
     expect(bytes.requestDeserialize(bytes.requestSerialize(undefined))).toHaveLength(0);
   });
+
+  it("reads an empty wrapper as zero with noDefaultsForOptionals", () => {
+    // Other protobuf libraries send a wrapper that holds zero as an empty message
+    const empty = Buffer.alloc(0);
+    expect(int64.requestDeserialize(empty)).toEqual("0");
+    expect(uint64.responseDeserialize(empty)).toEqual("0");
+    expect(bytes.requestDeserialize(empty)).toEqual(new Uint8Array(0));
+  });
 });

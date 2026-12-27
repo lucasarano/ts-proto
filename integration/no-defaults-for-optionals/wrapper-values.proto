@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+import "google/protobuf/wrappers.proto";
+
+message WrapperValues {
+  google.protobuf.Int32Value count = 1;
+  google.protobuf.Int64Value total = 2;
+  google.protobuf.BoolValue enabled = 3;
+  google.protobuf.StringValue name = 4;
+  google.protobuf.BytesValue data = 5;
+  repeated google.protobuf.StringValue tags = 6;
+  map<string, google.protobuf.Int32Value> scores = 7;
+  oneof amount {
+    google.protobuf.DoubleValue price = 8;
+  }
+}
