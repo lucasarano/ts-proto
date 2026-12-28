@@ -129,7 +129,7 @@ export function generateUnwrapDeep(
         const object: { [key: string]: any } = {};
         if (message.fields) {
           for (const key of message.fields.keys()) {
-            ${ctx.utils.setMapEntry}(object, key, Value.unwrap${suffix}(message.fields.get(key)));
+            ${ctx.utils.setMapEntry}(object, key, ${wrapTypeName(ctx.options, "Value")}.unwrap${suffix}(message.fields.get(key)));
           }
         }
         return object;
@@ -139,7 +139,7 @@ export function generateUnwrapDeep(
         const object: { [key: string]: any } = {};
         if (message.fields) {
           for (const key of ${ctx.utils.globalThis}.Object.keys(message.fields)) {
-            ${ctx.utils.setMapEntry}(object, key, Value.unwrap${suffix}(message.fields[key]));
+            ${ctx.utils.setMapEntry}(object, key, ${wrapTypeName(ctx.options, "Value")}.unwrap${suffix}(message.fields[key]));
           }
         }
         return object;
@@ -178,7 +178,7 @@ export function generateUnwrapDeep(
       ctx.options.useReadonlyTypes ? "any" : wrapTypeName(ctx.options, "ListValue")
     }): Array<any> {
       if (message?.hasOwnProperty('values') && ${ctx.utils.globalThis}.Array.isArray(message.values)) {
-        return message.values.map(Value.unwrap${suffix});
+        return message.values.map(${wrapTypeName(ctx.options, "Value")}.unwrap${suffix});
       } else {
         return message as any;
       }
