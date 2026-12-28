@@ -8,28 +8,31 @@ export function maybeSnakeToCamel(
   options: Pick<Options, "snakeToCamel"> & Partial<Pick<Options, "nestJs">>,
 ): string {
   if (options.snakeToCamel.includes("keys") && key.includes("_")) {
-    return snakeToCamel(key, Boolean(options.nestJs?.length));
+    return options.nestJs?.length ? protobufjsCamelCase(key) : snakeToCamel(key);
   } else {
     return key;
   }
 }
 
-export function snakeToCamel(s: string, preserveNumericUnderscores: boolean = false): string {
+export function snakeToCamel(s: string): string {
   const hasLowerCase = !!s.match(/[a-z]/);
   return s
     .split("_")
     .map((word, i) => {
       // If the word is already mixed case, leave the existing case as-is
       word = hasLowerCase ? word : word.toLowerCase();
-      if (i === 0) {
-        return word;
-      }
-      if (preserveNumericUnderscores && /^[0-9]/.test(word)) {
-        return "_" + word;
-      }
-      return capitalize(word);
+      return i === 0 ? word : capitalize(word);
     })
     .join("");
+}
+
+/**
+ * NestJS gets its objects from `@grpc/proto-loader`, which names fields with protobufjs' `util.camelCase`:
+ * it keeps the first character and only removes an underscore that is followed by a lowercase letter, e.g.
+ * `message_test_30_100` -> `messageTest_30_100` and `user_ID` -> `user_ID`.
+ */
+function protobufjsCamelCase(s: string): string {
+  return s.substring(0, 1) + s.substring(1).replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
 }
 
 export function camelToSnake(s: string): string {

@@ -68,6 +68,17 @@ describe("case", () => {
     );
   });
 
+  it("keeps underscores before uppercase letters and the first character when nestJs is enabled", () => {
+    const nestJs = optionsFromParameter("nestJs=true");
+    expect(maybeSnakeToCamel("user_ID", nestJs)).toEqual("user_ID");
+    expect(maybeSnakeToCamel("MAX_COUNT", nestJs)).toEqual("MAX_COUNT");
+    expect(maybeSnakeToCamel("Foo_bar", nestJs)).toEqual("FooBar");
+    expect(maybeSnakeToCamel("_foo_bar", nestJs)).toEqual("_fooBar");
+    expect(maybeSnakeToCamel("foo__bar", nestJs)).toEqual("foo_Bar");
+    expect(maybeSnakeToCamel("foo_bar_", nestJs)).toEqual("fooBar_");
+    expect(maybeSnakeToCamel("clientI_d", nestJs)).toEqual("clientID");
+  });
+
   it("leaves snake_case as-is when nestJs=true and snakeToCamel=false", () => {
     expect(maybeSnakeToCamel("message_test_30_100", optionsFromParameter("nestJs=true,snakeToCamel=false"))).toEqual(
       "message_test_30_100",

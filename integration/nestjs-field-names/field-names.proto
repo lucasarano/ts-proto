@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package fieldNames;
+
+message User {
+  string user_ID = 1;
+  int32 MAX_COUNT = 2;
+  string display_name = 3;
+}
+
+service UserService {
+  rpc GetUser (User) returns (User);
+}
