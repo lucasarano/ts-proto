@@ -13,6 +13,9 @@ extend google.protobuf.MessageOptions {
 
 extend google.protobuf.FieldOptions {
   optional float my_field_option = 50002;
+  repeated string my_repeated_field_option = 50008;
+  repeated int32 my_repeated_int_field_option = 50009;
+  repeated something.Something my_repeated_message_option = 50010;
 }
 
 extend google.protobuf.OneofOptions {
@@ -45,7 +48,14 @@ message MyMessage {
     hello: "world";
     foo: [123, 345];
   }];
-  optional string bar = 3;
+  optional string bar = 3 [
+    (my_repeated_field_option) = "a",
+    (my_repeated_field_option) = "b",
+    (my_repeated_int_field_option) = 1,
+    (my_repeated_int_field_option) = 300,
+    (my_repeated_message_option) = { hello: "x" },
+    (my_repeated_message_option) = { hello: "y" }
+  ];
   oneof qux {
     option (my_oneof_option) = 42;
 

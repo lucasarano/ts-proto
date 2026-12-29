@@ -10,7 +10,7 @@ import { visit, visitServices } from "./visit";
 import { Context } from "./context";
 import SourceInfo from "./sourceInfo";
 import { impFile, maybePrefixPackage } from "./utils";
-import { getMessageMethod, toReaderCall } from "./types";
+import { getMessageMethod, isRepeated, packedType, toReaderCall } from "./types";
 import { BinaryReader } from "@bufbuild/protobuf/wire";
 import { EnvOption, OutputSchemaOption, ServiceOption } from "./options";
 
@@ -185,30 +185,55 @@ export function generateSchema(ctx: Context, fileDesc: FileDescriptorProto, sour
   return chunks;
 }
 
-function getExtensionValue(ctx: Context, extension: FieldDescriptorProto, data: Uint8Array[]): Code {
+function getExtensionValue(ctx: Context, extension: FieldDescriptorProto, tag: number, data: Uint8Array[]): Code {
+  const values: Code[] = [];
   if (extension.type == FieldDescriptorProto_Type.TYPE_MESSAGE) {
-    const decode = getMessageMethod(ctx, extension.typeName, "decode");
-    const resultBuffer = Buffer.concat(
-      data.map((d) => {
-        // Skip length byte
-        const bytes = new BinaryReader(d).bytes();
-        return Buffer.from(bytes);
-      }),
-    );
-    const result = resultBuffer.toString("base64");
-    const encoded =
-      ctx.options.env === EnvOption.NODE
-        ? code`Buffer.from('${result}', 'base64')`
-        : code`${ctx.utils.bytesFromBase64}("${result}")`;
-    return code`'${extension.name}': ${decode}(${encoded})`;
-  } else {
-    const reader = new BinaryReader(data[0]);
-    let value = (reader as any)[toReaderCall(extension)]();
-    if (typeof value === "string") {
-      value = JSON.stringify(value);
+    // A singular message option merges all of its occurrences, a repeated one has a message per occurrence
+    const occurrences = isRepeated(extension) ? data.map((d) => [d]) : [data];
+    for (const occurrence of occurrences) {
+      values.push(decodeMessageOption(ctx, extension, occurrence));
     }
-    return code`'${extension.name}': ${value}`;
+  } else {
+    // Newer protoc versions send repeated number, enum and bool options packed, i.e. all values in one entry
+    const packed = isRepeated(extension) && packedType(extension.type) !== undefined && (tag & 7) === 2;
+    const readValue = (reader: BinaryReader) => {
+      let value = (reader as any)[toReaderCall(extension)]();
+      if (typeof value === "string") {
+        value = JSON.stringify(value);
+      }
+      values.push(code`${value}`);
+    };
+    for (const d of data) {
+      const reader = new BinaryReader(d);
+      if (packed) {
+        const end = reader.uint32() + reader.pos;
+        while (reader.pos < end) {
+          readValue(reader);
+        }
+      } else {
+        readValue(reader);
+      }
+    }
   }
+  const value = isRepeated(extension) ? code`[${joinCode(values, { on: "," })}]` : values[0];
+  return code`'${extension.name}': ${value}`;
+}
+
+function decodeMessageOption(ctx: Context, extension: FieldDescriptorProto, data: Uint8Array[]): Code {
+  const decode = getMessageMethod(ctx, extension.typeName, "decode");
+  const resultBuffer = Buffer.concat(
+    data.map((d) => {
+      // Skip length byte
+      const bytes = new BinaryReader(d).bytes();
+      return Buffer.from(bytes);
+    }),
+  );
+  const result = resultBuffer.toString("base64");
+  const encoded =
+    ctx.options.env === EnvOption.NODE
+      ? code`Buffer.from('${result}', 'base64')`
+      : code`${ctx.utils.bytesFromBase64}("${result}")`;
+  return code`${decode}(${encoded})`;
 }
 
 /** Takes the protoc's input of options as proto-encoded messages, and turns them into embedded-able-in-source-code representations. */
@@ -235,7 +260,7 @@ function encodedOptionsToOptions(
       // somehow preemptively decoding the encoded value and then inserting it into
       // the option definition.
       // please refer to integration/options-types-only to see this in action
-      resultOptions.push(getExtensionValue(ctx, extension, value));
+      resultOptions.push(getExtensionValue(ctx, extension, parseInt(key, 10), value));
     }
   }
   if (resultOptions.length == 0) {
