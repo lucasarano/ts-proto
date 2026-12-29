@@ -2,7 +2,7 @@ import { Context } from "./context";
 import { code, Code } from "ts-poet";
 import { DescriptorProto } from "ts-proto-descriptors";
 import { defaultValue, getMessageMethod, wrapperTypeName } from "./types";
-import { DateOption } from "./options";
+import { addTypeToMessages, DateOption } from "./options";
 
 export function generateEncoder(ctx: Context, typeName: string): Code {
   const name = wrapperTypeName(typeName);
@@ -28,24 +28,27 @@ export function generateEncoder(ctx: Context, typeName: string): Code {
     return code`${encode}(${getMessageMethod(ctx, typeName, "wrap")}(value)).finish()`;
   }
 
+  // With outputTypeRegistry or outputTypeAnnotations, the wrapper messages have a `$type` too
+  const typeField = addTypeToMessages(ctx.options) ? `$type: '${typeName.slice(1)}', ` : "";
+
   if (name == "ListValue") {
-    return code`${encode}({values: value ?? []}).finish()`;
+    return code`${encode}({${typeField}values: value ?? []}).finish()`;
   }
 
   switch (name) {
     case "StringValue":
-      return code`${encode}({value: value ?? ""}).finish()`;
+      return code`${encode}({${typeField}value: value ?? ""}).finish()`;
     case "Int32Value":
     case "UInt32Value":
     case "DoubleValue":
     case "FloatValue":
-      return code`${encode}({value: value ?? 0}).finish()`;
+      return code`${encode}({${typeField}value: value ?? 0}).finish()`;
     case "Int64Value":
     case "UInt64Value":
     case "BytesValue":
-      return code`${encode}({value: value ?? ${zeroValue(ctx, typeName)}}).finish()`;
+      return code`${encode}({${typeField}value: value ?? ${zeroValue(ctx, typeName)}}).finish()`;
     case "BoolValue":
-      return code`${encode}({value: value ?? false}).finish()`;
+      return code`${encode}({${typeField}value: value ?? false}).finish()`;
   }
 
   throw new Error(`unknown wrapper type: ${name}`);

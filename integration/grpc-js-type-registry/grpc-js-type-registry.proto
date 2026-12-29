@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+
+package simple;
+
+service Test {
+  rpc String(google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  rpc Int32(google.protobuf.Int32Value) returns (google.protobuf.UInt32Value);
+  rpc Double(google.protobuf.DoubleValue) returns (google.protobuf.FloatValue);
+  rpc Int64(google.protobuf.Int64Value) returns (google.protobuf.UInt64Value);
+  rpc Bool(google.protobuf.BoolValue) returns (google.protobuf.BoolValue);
+  rpc Bytes(google.protobuf.BytesValue) returns (google.protobuf.BytesValue);
+  rpc List(google.protobuf.ListValue) returns (google.protobuf.ListValue);
+}
