@@ -227,7 +227,7 @@ function createDefaultServiceReturn(
 
   if (options.returnObservable || methodDesc.serverStreaming) {
     if (options.useAsyncIterable) {
-      return code`${getMessageMethod(ctx, methodDesc.outputType, "decodeTransform")}(result)`;
+      return createAsyncIterableReturn(ctx, methodDesc);
     } else {
       if (errorHandler) {
         const catchError = code`${imp("catchError@rxjs/operators")}(${arrowFunction("error", errorHandler, false)})`;
@@ -248,6 +248,43 @@ function createDefaultServiceReturn(
     )}).catch(${arrowFunction("error", errorHandler, false)})`;
   }
   return code`promise.then(${returnStatement})`;
+}
+
+/** Decodes the responses of a method that returns an `AsyncIterable`, with the same hooks as the other methods. */
+function createAsyncIterableReturn(ctx: Context, methodDesc: MethodDescriptorProto): Code {
+  const { options } = ctx;
+  const decoded = code`${getMessageMethod(ctx, methodDesc.outputType, "decodeTransform")}(result)`;
+  if (!options.rpcAfterResponse && !options.rpcErrorHandler) {
+    return decoded;
+  }
+
+  const afterResponse = options.rpcAfterResponse
+    ? code`if (rpc.afterResponse) { rpc.afterResponse(service, "${methodDesc.name}", response); }`
+    : "";
+  let body = code`
+    for await (const response of ${decoded}) {
+      ${afterResponse}
+      yield response;
+    }
+  `;
+  if (options.rpcErrorHandler) {
+    // Called once for an error from the server, from decoding or from `afterResponse`
+    body = code`
+      try {
+        ${body}
+      } catch (error) {
+        if (rpc.handleError) {
+          throw rpc.handleError(service, "${methodDesc.name}", error as globalThis.Error);
+        }
+        throw error;
+      }
+    `;
+  }
+  // `this` is not the client inside the generator function, so it gets the client's `rpc` and `service`
+  const rpcType = options.context ? "Rpc<Context>" : "Rpc";
+  return code`(async function* (rpc: ${rpcType}, service: string) {
+    ${body}
+  })(this.rpc, this.service)`;
 }
 
 export function generateServiceClientImpl(
