@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+import "google/protobuf/struct.proto";
+
+package value;
+
+service ValueService {
+  rpc Find (Request) returns (Response) {}
+}
+
+message Request {
+  google.protobuf.ListValue ids = 1;
+}
+
+message Response {
+  google.protobuf.Value data = 1;
+  google.protobuf.ListValue items = 2;
+}

@@ -124,6 +124,10 @@ export const ListValue: ListValueWrapperFns = {
 
 wrappers[".google.protobuf.Struct"] = { fromObject: Struct.wrap, toObject: Struct.unwrap } as any;
 
+wrappers[".google.protobuf.Value"] = { fromObject: Value.wrap, toObject: Value.unwrap } as any;
+
+wrappers[".google.protobuf.ListValue"] = { fromObject: ListValue.wrap, toObject: ListValue.unwrap } as any;
+
 function setMapEntry<T>(map: { [key: string]: T }, key: string, value: T): void {
   if (key === "__proto__") {
     globalThis.Object.defineProperty(map, key, { value, enumerable: true, configurable: true, writable: true });

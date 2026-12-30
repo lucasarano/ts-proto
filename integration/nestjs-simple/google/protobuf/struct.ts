@@ -172,6 +172,10 @@ export const ListValue: ListValueWrapperFns = {
 
 wrappers[".google.protobuf.Struct"] = { fromObject: Struct.wrap, toObject: Struct.unwrap } as any;
 
+wrappers[".google.protobuf.Value"] = { fromObject: Value.wrap, toObject: Value.unwrap } as any;
+
+wrappers[".google.protobuf.ListValue"] = { fromObject: ListValue.wrap, toObject: ListValue.unwrap } as any;
+
 declare const self: any | undefined;
 declare const window: any | undefined;
 declare const global: any | undefined;

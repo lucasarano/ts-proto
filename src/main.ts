@@ -398,8 +398,18 @@ export function generateFile(ctx: Context, fileDesc: FileDescriptorProto): [stri
   }
 
   if (options.nestJs.length > 0) {
-    if (fileDesc.messageType.find(hasStructTypeField) || servicesHaveField(ctx, fileDesc, isStructType)) {
-      chunks.push(makeProtobufStructWrapper(options));
+    const structWrappers: [(field: FieldDescriptorProto) => boolean, string][] = [
+      [isStructType, "Struct"],
+      [isAnyValueType, "Value"],
+      [isListValueType, "ListValue"],
+    ];
+    for (const [predicate, name] of structWrappers) {
+      if (
+        fileDesc.messageType.find((message) => hasField(message, predicate)) ||
+        servicesHaveField(ctx, fileDesc, predicate)
+      ) {
+        chunks.push(makeProtobufStructWrapper(options, name));
+      }
     }
   }
 
@@ -595,10 +605,6 @@ function hasTimestampField(message: DescriptorProto): boolean {
   return hasField(message, isTimestamp);
 }
 
-function hasStructTypeField(message: DescriptorProto): boolean {
-  return hasField(message, isStructType);
-}
-
 /**
  * Whether a message that one of the file's services takes or returns has a field that matches `predicate`, or
  * contains a message that does, also when those messages are in other files.
@@ -646,14 +652,15 @@ function usesDeepWrappersOnly(options: Options): boolean {
   return options.nestJs.length > 0 && !hasShallowAndDeepWrappers(options);
 }
 
-function makeProtobufStructWrapper(options: Options) {
+/** Registers the protobufjs wrapper of `Struct`, `Value` or `ListValue`, so NestJS converts them to and from `any`. */
+function makeProtobufStructWrapper(options: Options, name: string) {
   const wrappers = protobufjsWrappers(options);
-  const Struct = impProto(options, "google/protobuf/struct", wrapTypeName(options, "Struct"));
+  const Type = impProto(options, "google/protobuf/struct", wrapTypeName(options, name));
   const suffix = hasShallowAndDeepWrappers(options) ? "Deep" : "";
   return code`
-    ${wrappers}['.google.protobuf.Struct'] = {
-      fromObject: ${Struct}.wrap${suffix},
-      toObject: ${Struct}.unwrap${suffix},
+    ${wrappers}['.google.protobuf.${name}'] = {
+      fromObject: ${Type}.wrap${suffix},
+      toObject: ${Type}.unwrap${suffix},
     } as any;`;
 }
 
