@@ -212,15 +212,22 @@ export function generateNestjsGrpcServiceMethodsDecorator(
   return code`
     export function ${def(`${serviceDesc.name}ControllerMethods`)}() {
       return function(constructor: Function) {
+        // Look through the prototype chain, as the method may be inherited from a base class
+        const findDescriptor = (proto: any, method: string): any => {
+          for (; proto; proto = Object.getPrototypeOf(proto)) {
+            const descriptor = Reflect.getOwnPropertyDescriptor(proto, method);
+            if (descriptor) return descriptor;
+          }
+        };
         const grpcMethods: string[] = [${grpcMethods.join(", ")}];
         for (const method of grpcMethods) {
-          const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+          const descriptor: any = findDescriptor(constructor.prototype, method);
           ${GrpcMethod}('${serviceName}', method)(constructor.prototype[method], method, descriptor);
           Object.defineProperty(constructor.prototype, method, descriptor);
         }
         const grpcStreamMethods: string[] = [${grpcStreamMethods.join(", ")}];
         for (const method of grpcStreamMethods) {
-          const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+          const descriptor: any = findDescriptor(constructor.prototype, method);
           ${GrpcStreamMethod}('${serviceName}', method)(constructor.prototype[method], method, descriptor);
           Object.defineProperty(constructor.prototype, method, descriptor);
         }

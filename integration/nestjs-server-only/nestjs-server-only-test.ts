@@ -4,7 +4,16 @@ import { ClientGrpc } from "@nestjs/microservices";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { Observable, Subject } from "rxjs";
-import { HERO_PACKAGE_NAME, HERO_SERVICE_NAME, Hero, HeroById, Villain, VillainById } from "./hero";
+import {
+  HERO_PACKAGE_NAME,
+  HERO_SERVICE_NAME,
+  Hero,
+  HeroById,
+  HeroServiceController,
+  HeroServiceControllerMethods,
+  Villain,
+  VillainById,
+} from "./hero";
 import { createApp } from "./nestjs-project/main";
 
 // With nestJs=server there is no generated client interface, so the test declares the one it calls the server with.
@@ -21,6 +30,33 @@ describe("nestjs-server-only-test", () => {
     expect(source).toContain("export function HeroServiceControllerMethods() {");
     expect(source).toContain(`export const HERO_SERVICE_NAME = "HeroService";`);
     expect(source).not.toContain("HeroServiceClient");
+  });
+});
+
+describe("nestjs-server-only-test inheritance", () => {
+  it("decorates methods that a controller inherits from a base class", () => {
+    class BaseController implements HeroServiceController {
+      findOneHero(request: HeroById): Hero {
+        return { id: request.id, name: "Stephenh" };
+      }
+      findOneVillain(request: VillainById): Villain {
+        return { id: request.id, name: "Doe" };
+      }
+      findManyVillain(request: Observable<VillainById>): Observable<Villain> {
+        return new Observable<Villain>();
+      }
+    }
+    class ChildController extends BaseController {}
+
+    expect(() => HeroServiceControllerMethods()(ChildController)).not.toThrow();
+
+    // Nest reads the rpc name and transport from the metadata that the decorator put on the method
+    expect(Reflect.getMetadata("microservices:pattern", ChildController.prototype.findOneHero)).toMatchObject([
+      { service: "HeroService", rpc: "findOneHero" },
+    ]);
+    expect(Reflect.getMetadata("microservices:pattern", ChildController.prototype.findManyVillain)).toMatchObject([
+      { service: "HeroService", rpc: "findManyVillain" },
+    ]);
   });
 });
 

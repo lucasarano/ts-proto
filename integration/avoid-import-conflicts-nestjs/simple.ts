@@ -34,15 +34,24 @@ export interface FooController {
 
 export function FooControllerMethods() {
   return function (constructor: Function) {
+    // Look through the prototype chain, as the method may be inherited from a base class
+    const findDescriptor = (proto: any, method: string): any => {
+      for (; proto; proto = Object.getPrototypeOf(proto)) {
+        const descriptor = Reflect.getOwnPropertyDescriptor(proto, method);
+        if (descriptor) {
+          return descriptor;
+        }
+      }
+    };
     const grpcMethods: string[] = ["get", "find"];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcMethod("Foo", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcStreamMethod("Foo", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }

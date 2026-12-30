@@ -144,15 +144,24 @@ export interface EventServiceController {
 
 export function EventServiceControllerMethods() {
   return function (constructor: Function) {
+    // Look through the prototype chain, as the method may be inherited from a base class
+    const findDescriptor = (proto: any, method: string): any => {
+      for (; proto; proto = Object.getPrototypeOf(proto)) {
+        const descriptor = Reflect.getOwnPropertyDescriptor(proto, method);
+        if (descriptor) {
+          return descriptor;
+        }
+      }
+    };
     const grpcMethods: string[] = ["echo", "replay"];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcMethod("EventService", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }
     const grpcStreamMethods: string[] = ["collect", "chat"];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcStreamMethod("EventService", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }
@@ -218,15 +227,24 @@ export interface PingServiceController {
 
 export function PingServiceControllerMethods() {
   return function (constructor: Function) {
+    // Look through the prototype chain, as the method may be inherited from a base class
+    const findDescriptor = (proto: any, method: string): any => {
+      for (; proto; proto = Object.getPrototypeOf(proto)) {
+        const descriptor = Reflect.getOwnPropertyDescriptor(proto, method);
+        if (descriptor) {
+          return descriptor;
+        }
+      }
+    };
     const grpcMethods: string[] = ["ping"];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcMethod("PingService", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      const descriptor: any = findDescriptor(constructor.prototype, method);
       GrpcStreamMethod("PingService", method)(constructor.prototype[method], method, descriptor);
       Object.defineProperty(constructor.prototype, method, descriptor);
     }
