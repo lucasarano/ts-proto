@@ -2555,7 +2555,7 @@ function generateExtension(ctx: Context, message: DescriptorProto | undefined, e
       }
     } else if (isScalar(extension) || isEnum(extension)) {
       chunks.push(code`
-        if (${notDefaultCheck(ctx, extension, message?.options, "value")}) {
+        if (value !== undefined${withAndMaybeCheckIsNotNull(ctx.options, "value")}) {
           const writer = new ${BinaryWriter};
           ${writeSnippet("value")};
           encoded.push(writer.finish());

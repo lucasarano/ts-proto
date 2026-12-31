@@ -1,4 +1,18 @@
-import { Extendable, Nested, packed, repeated, bytes, string, long, fixed, enumField, group, Enum } from "./test";
+import {
+  Extendable,
+  Nested,
+  packed,
+  repeated,
+  bytes,
+  string,
+  long,
+  fixed,
+  enumField,
+  flag,
+  withDefault,
+  group,
+  Enum,
+} from "./test";
 import Long = require("long");
 
 describe("extensions-test", () => {
@@ -99,5 +113,27 @@ describe("extensions-test", () => {
     const unsetExtension = Extendable.getExtension(result, Nested.message);
 
     expect(unsetExtension).toEqual(undefined);
+  });
+
+  it("keeps singular extensions that are set to their default value", () => {
+    const test: Extendable = {
+      field: "defaults",
+    };
+
+    Extendable.setExtension(test, flag, true);
+    Extendable.setExtension(test, flag, false);
+    Extendable.setExtension(test, withDefault, 3);
+    Extendable.setExtension(test, string, "");
+    Extendable.setExtension(test, long, Long.ZERO);
+    Extendable.setExtension(test, enumField, Enum.ENUM_UNRECOGNIZED);
+
+    const result = Extendable.decode(Extendable.encode(test).finish());
+
+    expect(result).toEqual(test);
+    expect(Extendable.getExtension(result, flag)).toEqual(false);
+    expect(Extendable.getExtension(result, withDefault)).toEqual(3);
+    expect(Extendable.getExtension(result, string)).toEqual("");
+    expect(Extendable.getExtension(result, long)).toEqual(Long.ZERO);
+    expect(Extendable.getExtension(result, enumField)).toEqual(Enum.ENUM_UNRECOGNIZED);
   });
 });

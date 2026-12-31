@@ -499,7 +499,7 @@ export const bytes: Extension<Uint8Array> = {
   packed: false,
   encode: (value: Uint8Array): Uint8Array[] => {
     const encoded: Uint8Array[] = [];
-    if (value !== undefined && value.length !== 0) {
+    if (value !== undefined) {
       const writer = new BinaryWriter();
       writer.bytes(value);
       encoded.push(writer.finish());
@@ -519,7 +519,7 @@ export const string: Extension<string> = {
   packed: false,
   encode: (value: string): Uint8Array[] => {
     const encoded: Uint8Array[] = [];
-    if (value !== undefined && value !== "") {
+    if (value !== undefined) {
       const writer = new BinaryWriter();
       writer.string(value);
       encoded.push(writer.finish());
@@ -539,7 +539,7 @@ export const long: Extension<Long> = {
   packed: false,
   encode: (value: Long): Uint8Array[] => {
     const encoded: Uint8Array[] = [];
-    if (value !== undefined && !value.equals(Long.ZERO)) {
+    if (value !== undefined) {
       const writer = new BinaryWriter();
       writer.int64(value.toString());
       encoded.push(writer.finish());
@@ -559,7 +559,7 @@ export const fixed: Extension<Long> = {
   packed: false,
   encode: (value: Long): Uint8Array[] => {
     const encoded: Uint8Array[] = [];
-    if (value !== undefined && !value.equals(Long.UZERO)) {
+    if (value !== undefined) {
       const writer = new BinaryWriter();
       writer.fixed64(value.toString());
       encoded.push(writer.finish());
@@ -579,7 +579,7 @@ export const enumField: Extension<Enum> = {
   packed: false,
   encode: (value: Enum): Uint8Array[] => {
     const encoded: Uint8Array[] = [];
-    if (value !== undefined && value !== 0) {
+    if (value !== undefined) {
       const writer = new BinaryWriter();
       writer.int32(value);
       encoded.push(writer.finish());
@@ -589,6 +589,46 @@ export const enumField: Extension<Enum> = {
   decode: (tag: number, input: Uint8Array[]): Enum => {
     const reader = new BinaryReader(input[input.length - 1] ?? fail());
     return reader.int32() as any;
+  },
+};
+
+export const flag: Extension<boolean> = {
+  number: 13,
+  tag: 104,
+  repeated: false,
+  packed: false,
+  encode: (value: boolean): Uint8Array[] => {
+    const encoded: Uint8Array[] = [];
+    if (value !== undefined) {
+      const writer = new BinaryWriter();
+      writer.bool(value);
+      encoded.push(writer.finish());
+    }
+    return encoded;
+  },
+  decode: (tag: number, input: Uint8Array[]): boolean => {
+    const reader = new BinaryReader(input[input.length - 1] ?? fail());
+    return reader.bool();
+  },
+};
+
+export const withDefault: Extension<number> = {
+  number: 14,
+  tag: 112,
+  repeated: false,
+  packed: false,
+  encode: (value: number): Uint8Array[] => {
+    const encoded: Uint8Array[] = [];
+    if (value !== undefined) {
+      const writer = new BinaryWriter();
+      writer.int32(value);
+      encoded.push(writer.finish());
+    }
+    return encoded;
+  },
+  decode: (tag: number, input: Uint8Array[]): number => {
+    const reader = new BinaryReader(input[input.length - 1] ?? fail());
+    return reader.int32();
   },
 };
 

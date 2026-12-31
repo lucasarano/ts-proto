@@ -28,6 +28,8 @@ extend Extendable{
   optional int64 long = 9;
   optional fixed64 fixed = 10;
   optional Enum enum_field = 11;
+  optional bool flag = 13;
+  optional int32 with_default = 14 [default = 3];
   optional group Group = 12 {
     optional string name = 1;
     optional string value = 2;
