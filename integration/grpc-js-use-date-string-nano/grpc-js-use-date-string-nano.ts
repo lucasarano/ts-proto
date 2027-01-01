@@ -15,7 +15,6 @@ import {
   type ServiceError,
   type UntypedServiceImplementation,
 } from "@grpc/grpc-js";
-import NanoDate from "nano-date";
 import { Timestamp } from "./google/protobuf/timestamp";
 
 export const protobufPackage = "simple";
@@ -172,30 +171,20 @@ export type Exact<P, I> = P extends Builtin ? P
     & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
 
 function toTimestamp(dateStr: string): Timestamp {
-  const nanoDate = new NanoDate(dateStr);
-
-  const date = { getTime: (): number => nanoDate.valueOf() } as const;
+  // Date only keeps milliseconds, so take the fraction of the second out of the string
+  // and read it as nanos. The rest of the string is parsed by Date.
+  const fraction = /\.(\d+)/.exec(dateStr)?.[1];
+  const date = new globalThis.Date(dateStr.replace(/\.\d+/, ""));
   const seconds = Math.floor(date.getTime() / 1_000);
-
-  let nanos = nanoDate.getMilliseconds() * 1_000_000;
-  nanos += nanoDate.getMicroseconds() * 1_000;
-  nanos += nanoDate.getNanoseconds();
+  const nanos = fraction === undefined ? 0 : globalThis.Number(fraction.slice(0, 9).padEnd(9, "0"));
 
   return { seconds, nanos };
 }
 
 function fromTimestamp(t: Timestamp): string {
   const seconds = t.seconds || 0;
-  const nanos = (t.nanos || 0) % 1_000;
-  const micros = Math.trunc(((t.nanos || 0) % 1_000_000) / 1_000);
-  let millis = seconds * 1_000;
-  millis += Math.trunc((t.nanos || 0) / 1_000_000);
-
-  const nanoDate = new NanoDate(millis);
-  nanoDate.setMicroseconds(micros);
-  nanoDate.setNanoseconds(nanos);
-
-  return nanoDate.toISOStringFull();
+  const date = new globalThis.Date(seconds * 1_000).toISOString().slice(0, 19);
+  return `${date}.${(t.nanos || 0).toString().padStart(9, "0")}Z`;
 }
 
 function isSet(value: any): boolean {

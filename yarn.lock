@@ -3011,13 +3011,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bignumber.js@npm:^9.0.0":
-  version: 9.1.2
-  resolution: "bignumber.js@npm:9.1.2"
-  checksum: 10/d89b8800a987225d2c00dcbf8a69dc08e92aa0880157c851c287b307d31ceb2fc2acb0c62c3e3a3d42b6c5fcae9b004035f13eb4386e56d529d7edac18d5c9d8
-  languageName: node
-  linkType: hard
-
 "bin-links@npm:^6.0.0":
   version: 6.0.0
   resolution: "bin-links@npm:6.0.0"
@@ -6115,13 +6108,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"map-or-similar@npm:^1.5.0":
-  version: 1.5.0
-  resolution: "map-or-similar@npm:1.5.0"
-  checksum: 10/3cf43bcd0e7af41d7bade5f8b5be6bb9d021cc47e6008ad545d071cf3a709ba782884002f9eec6ccd51f572fc17841e07bf74628e0bc3694c33f4622b03e4b4c
-  languageName: node
-  linkType: hard
-
 "markdown-it-anchor@npm:^8.6.7":
   version: 8.6.7
   resolution: "markdown-it-anchor@npm:8.6.7"
@@ -6187,15 +6173,6 @@ __metadata:
   version: 2.1.0
   resolution: "mdurl@npm:2.1.0"
   checksum: 10/b7db2c0aa0479e11c5454b8a6ae055326bd9180b83e58696f89e862b84a0f5c7c80e497be650f205c0807b4567f6ee3e09238a76c8f1217f1fd750a1f6f2146d
-  languageName: node
-  linkType: hard
-
-"memoizerific@npm:^1.11.2":
-  version: 1.11.3
-  resolution: "memoizerific@npm:1.11.3"
-  dependencies:
-    map-or-similar: "npm:^1.5.0"
-  checksum: 10/72b6b80699777d000f03db6e15fdabcd4afe77feb45be51fe195cb230c64a368fcfcfbb976375eac3283bd8193d6b1a67ac3081cae07f64fca73f1aa568d59e3
   languageName: node
   linkType: hard
 
@@ -6504,16 +6481,6 @@ __metadata:
     object-assign: "npm:^4.0.1"
     thenify-all: "npm:^1.0.0"
   checksum: 10/8427de0ece99a07e9faed3c0c6778820d7543e3776f9a84d22cf0ec0a8eb65f6e9aee9c9d353ff9a105ff62d33a9463c6ca638974cc652ee8140cd1e35951c87
-  languageName: node
-  linkType: hard
-
-"nano-date@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "nano-date@npm:4.1.0"
-  dependencies:
-    bignumber.js: "npm:^9.0.0"
-    memoizerific: "npm:^1.11.2"
-  checksum: 10/fe81ac4e445b8c6eb05c5f493ebc99d71be137644aaf16e59c22510938fc74508e9d28e4ece4cfefd5f8dfc822e81c99657cf0adbf5746530479497b3a9fd31f
   languageName: node
   linkType: hard
 
@@ -8597,7 +8564,6 @@ __metadata:
     jest-ts-webcompat-resolver: "npm:^1.0.1"
     long: "npm:^5.3.2"
     mongodb: "npm:^7.6.0"
-    nano-date: "npm:^4.1.0"
     nice-grpc: "npm:^2.1.17"
     object-hash: "npm:^3.0.0"
     prettier: "npm:^3.9.6"
